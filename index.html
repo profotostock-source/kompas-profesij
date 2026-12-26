@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Компас професій</title>
+<meta name="claude:search" content="Прототип тесту профорієнтації «Компас» українською для підлітків. Людина проходить п'ять частин: ситуації, заняття, міні-задачі на здібності, характер і цінності, отримує безкоштовний результат із типом за Голландом, радаром і професіями, бачить прев'ю платного звіту і може відкрити повний звіт на кілька сторінок та зберегти його як PDF. Яскравий «цукерковий» дизайн з фіолетовим, рожевим і лимонним, схожий на онлайн-квіз або кар'єрний тест.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--grape:#5a2be0;--grape2:#3f17b0;--pink:#ff4f9a;--pinkd:#c92a71;--lemon:#ffd23f;--lemond:#d9a800;--sky:#35c3ff;--ink:#1e1240;--mut:#6b6290;--blush:#fff0f7;--lav:#f1ecff;--line:#e6defc}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--blush);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Unbounded,Nunito,sans-serif;line-height:1.08;margin:0 0 .45em;font-weight:800}
+h1{font-size:clamp(34px,7.4vw,56px)}h2{font-size:clamp(24px,4.6vw,36px)}h3{font-size:19px}
+p{margin:0 0 .8em}
+.band{padding-block:clamp(26px,4.5vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.btn{min-height:54px;padding:12px 28px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-weight:900;font-size:18px;box-shadow:0 6px 0 var(--pinkd);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--pinkd)}
+.btn.y{background:var(--lemon);color:var(--ink);box-shadow:0 6px 0 var(--lemond)}
+.btn.y:active{box-shadow:0 2px 0 var(--lemond)}
+.btn.w{background:#fff;color:var(--grape);box-shadow:0 6px 0 #c9b8ff}
+.btn.sm{min-height:46px;font-size:16px;padding:10px 20px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.small{font-size:14px;color:var(--mut)}
+.chip{display:inline-block;font-weight:800;font-size:13px;border-radius:999px;padding:3px 11px;background:var(--lemon);color:var(--ink)}
+
+.hero{background:var(--grape);color:#fff;padding-top:max(clamp(26px,4.5vw,60px),env(safe-area-inset-top,0px));overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero p.lead{font-size:19px;max-width:32em}
+.hero .small{color:#e3d9ff}
+.parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:20px 0 26px}
+.parts div{background:rgba(255,255,255,.12);border-radius:16px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.25}
+.parts b{display:block;font-family:Unbounded,sans-serif;font-size:18px;color:var(--lemon)}
+#art{width:100%;max-width:520px;justify-self:center;display:block}
+.float{animation:bob 5s ease-in-out infinite}.float2{animation:bob 6.5s ease-in-out infinite reverse}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#needle{transform-origin:240px 230px;animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(24deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}#art{max-width:340px;order:-1}.parts div{padding:8px 2px;font-size:11.5px}.parts b{font-size:15px}}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+.how>div{background:#fff;border-radius:26px;padding:22px;box-shadow:0 8px 0 var(--line)}
+.how .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:800;margin-bottom:12px}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+
+.top{position:sticky;top:0;z-index:3;background:var(--grape);color:#fff;padding:10px max(5vw,16px);padding-top:max(10px,env(safe-area-inset-top,0px))}
+.top .wrap{display:flex;gap:12px;align-items:center;max-width:760px}
+.back{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;font-weight:900}
+.prog{flex:1}
+.prog .lbl{font-size:14px;display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.segs{display:flex;gap:5px;margin-top:6px}
+.segs span{flex:1;height:10px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+.segs i{display:block;height:100%;border-radius:9px;background:repeating-linear-gradient(-45deg,var(--pink) 0 8px,#ff7db6 8px 16px);transition:width .3s}
+.q{max-width:760px;margin:0 auto}
+.kick{display:inline-block;background:var(--lav);color:var(--grape);font-weight:900;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.q h2{font-size:clamp(22px,4.6vw,31px)}
+.opts{display:grid;gap:12px;margin-top:20px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:64px;padding:14px 18px;background:#fff;border:3px solid transparent;border-radius:22px;font-size:17px;font-weight:700;box-shadow:0 5px 0 var(--line);transition:transform .12s,border-color .12s}
+.opt:hover{border-color:#d8ccff}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.opt.on{border-color:var(--grape);background:var(--lav)}
+.opt .k{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:15px;color:var(--ink)}
+.k0{background:#ffd0e5}.k1{background:#fff0b3}.k2{background:#cdeeff}.k3{background:#ffdcc6}
+.opt.on .k{background:var(--grape);color:#fff}
+.opts.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.g4 .opt{flex-direction:column;justify-content:center}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair .opt{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:160px;font-size:18px}
+.pair .tag{font-size:13px;font-weight:900;color:var(--pink)}
+@media(max-width:440px){.pair{grid-template-columns:1fr}.pair .opt{min-height:110px}}
+.show{background:#fff;border-radius:22px;padding:16px 20px;margin-top:12px;font-size:22px;font-weight:900;box-shadow:inset 0 0 0 3px var(--lav)}
+.gsvg{width:104px;height:104px}
+.gsvg .f{fill:var(--grape)}.gsvg .e{fill:#f4f0ff;stroke:#ddd2ff}
+.likert{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:26px;align-items:end}
+.lk{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:4px 0;font-size:13px;font-weight:800;color:var(--mut);line-height:1.2;text-align:center}
+.lk span.d{display:block;border-radius:50%;border:4px solid var(--c);background:#fff;transition:transform .12s,background .12s}
+.lk:hover span.d{transform:scale(1.08)}
+.lk.on span.d{background:var(--c)}
+.lk.on{color:var(--ink)}
+.binto{background:var(--lemon);min-height:calc(100vh - 70px)}
+.binto .wrap{max-width:760px}
+.big{font-family:Unbounded,sans-serif;font-size:clamp(70px,17vw,130px);line-height:1;color:var(--grape);margin:0 0 6px}
+.field{display:grid;gap:6px;margin:18px 0 22px;max-width:380px}
+.field label{font-weight:800}
+.field input{font:inherit;font-size:17px;min-height:52px;border-radius:16px;border:3px solid #fff;padding:10px 16px;background:#fff;color:var(--ink)}
+
+.rhero{background:var(--grape);color:#fff;padding-top:max(clamp(26px,4.5vw,60px),env(safe-area-inset-top,0px))}
+.rhero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.rhero p{font-size:18px}
+@media(max-width:800px){.rhero .wrap{grid-template-columns:1fr}}
+.code{display:flex;gap:8px;margin:0 0 14px}
+.code b{font-family:Unbounded,sans-serif;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:22px;color:#1e1240;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.radar{width:100%;max-width:520px;display:block;margin:0 auto}
+.tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+@media(max-width:800px){.tops{grid-template-columns:1fr}}
+.pc{background:#fff;border-radius:26px;padding:20px;box-shadow:0 8px 0 var(--line);display:flex;flex-direction:column;gap:8px}
+.pc .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pc .nm{font-weight:900;font-size:19px;line-height:1.2}
+.pct{font-family:Unbounded,sans-serif;font-size:26px;color:var(--pink);flex:none}
+.pc .meta{font-size:14px;color:var(--mut)}
+.mbar{height:10px;border-radius:9px;background:var(--lav);overflow:hidden}.mbar i{display:block;height:100%;background:var(--grape);border-radius:9px}
+.locked{display:grid;gap:10px;margin-top:16px}
+.lrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px 16px}
+.lrow .n{font-family:Unbounded,sans-serif;font-size:14px;color:var(--grape)}
+.blur{filter:blur(6px);user-select:none}
+.lock{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--lemon)}
+.offer{background:var(--grape);color:#fff}
+.offer .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:start}
+@media(max-width:860px){.offer .wrap{grid-template-columns:1fr}}
+.thumbs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin:16px 0 8px}
+.th{flex:none;width:150px;height:212px;border-radius:12px;overflow:hidden;position:relative;scroll-snap-align:start;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.th .sc{width:820px;transform:scale(.183);transform-origin:0 0;pointer-events:none}
+.th.lk2::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(rgba(255,255,255,0),#fff 50%)}
+.th em{position:absolute;left:8px;right:8px;bottom:8px;z-index:1;font-style:normal;font-weight:900;font-size:12.5px;color:var(--ink);line-height:1.2}
+.incl{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.incl li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.incl li::before{content:"✓";width:26px;height:26px;border-radius:9px;background:var(--lemon);color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:15px}
+.price{background:#fff;color:var(--ink);border-radius:30px;padding:26px;box-shadow:0 10px 0 #2c0f8a}
+.price .p{font-family:Unbounded,sans-serif;font-size:44px;line-height:1;color:var(--grape)}
+.price .p s{font-size:20px;color:var(--mut);margin-left:8px}
+.cmp{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+.cmp td{padding:8px 4px;border-top:1px solid var(--line)}
+.cmp td:nth-child(n+2){text-align:center;width:24%;font-weight:900}
+.cmp .no{color:#c3bce0}.cmp .yes{color:var(--pink)}
+.modal{position:fixed;inset:0;z-index:9;background:rgba(30,18,64,.6);display:grid;place-items:center;padding:16px}
+.modal .box{background:#fff;border-radius:28px;padding:26px;max-width:460px;width:100%;max-height:90vh;overflow:auto}
+.modal img{width:100%;border-radius:8px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+
+.rtool{position:sticky;top:0;z-index:3;background:var(--grape);color:#fff;padding:10px max(5vw,16px);padding-top:max(10px,env(safe-area-inset-top,0px))}
+.rtool .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;max-width:860px;flex-wrap:wrap}
+.pages{display:grid;gap:22px;max-width:860px;margin:0 auto}
+.pg{background:#fff;border-radius:6px;box-shadow:0 10px 40px rgba(90,43,224,.15);overflow:hidden;color:#1e1240;font-size:15px;line-height:1.5}
+.pg .ph{background:#5a2be0;color:#fff;padding:22px 30px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pg .ph b{font-family:Unbounded,sans-serif;font-size:15px}
+.pg .ph span{font-size:12px;opacity:.85}
+.pg .pb{padding:26px 30px 30px}
+.pg h2{font-size:26px;color:#1e1240}
+.pg h3{font-size:16px;margin-top:18px}
+.pg .lead{font-size:16px}
+.pg .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:620px){.pg .two{grid-template-columns:1fr}.pg .pb{padding:20px 18px}.pg .ph{padding:16px 18px}}
+.pg.fix,.th .pg{width:820px}
+.pg.fix .two,.th .pg .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pg.fix .pb,.th .pg .pb{padding:26px 30px 30px}.pg.fix .ph,.th .pg .ph{padding:22px 30px}
+.cover{background:#5a2be0;color:#fff;padding:40px 34px 34px}
+.cover h1{font-size:40px;color:#fff}
+.cover .who{font-size:20px;font-weight:800;color:#ffd23f}
+.bars{display:grid;gap:9px}
+.br{display:grid;grid-template-columns:8.6em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:14.5px;font-weight:700}
+.br .t{height:14px;background:#f1ecff;border-radius:9px;overflow:hidden}.br .t i{display:block;height:100%;border-radius:9px;background:#5a2be0}
+.br.hi .t i{background:#ff4f9a}
+.br .v{text-align:right;font-weight:900}
+.spec{display:grid;gap:4px;margin-bottom:12px}
+.spec .ends{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#6b6290}
+.spec .tr{height:14px;border-radius:9px;background:linear-gradient(90deg,#cdeeff,#ffd0e5);position:relative}
+.spec .tr i{position:absolute;top:-5px;width:24px;height:24px;border-radius:50%;background:#5a2be0;border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);margin-left:-12px}
+.box2{background:#f1ecff;border-radius:16px;padding:14px 16px;margin-top:10px}
+.box2.p{background:#fff0f7}.box2.y{background:#fff6d1}
+.pl{display:grid;gap:4px}
+.pli{display:grid;grid-template-columns:28px minmax(0,1fr) 3.4em;gap:10px;align-items:center;border-bottom:1px solid #eee8ff;padding:6px 0}
+.pli .n{font-family:Unbounded,sans-serif;font-size:12px;color:#5a2be0}
+.pli .pp{font-family:Unbounded,sans-serif;color:#ff4f9a;font-size:15px;text-align:right}
+.pli small{display:block;color:#6b6290;font-size:12.5px}
+.card5{border:2px solid #eee8ff;border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.card5 dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:14px}
+.card5 dt{color:#6b6290;font-weight:700}.card5 dd{margin:0}
+@media(max-width:520px){.card5 dl{grid-template-columns:1fr}.card5 dt{margin-top:4px}}
+.pg.fix .card5 dl,.th .card5 dl{grid-template-columns:8.5em minmax(0,1fr)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.steps3>div{border-radius:16px;padding:14px;background:#f1ecff}
+.steps3>div:nth-child(2){background:#fff0f7}.steps3>div:nth-child(3){background:#fff6d1}
+@media(max-width:620px){.steps3{grid-template-columns:1fr}}
+.pg.fix .steps3,.th .steps3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pg ul{margin:6px 0 0;padding-left:20px}
+.foot{background:var(--ink);color:#fff}
+.foot .small{color:#c9c2e8}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;z-index:10;max-width:90vw;text-align:center}
+#stage{position:fixed;left:-10000px;top:0;width:820px}
+/* ---- v3 ---- */
+html{scroll-padding-top:90px}
+h1{font-size:clamp(42px,8.4vw,92px);line-height:1}
+.btn.xl{min-height:64px;font-size:20px;padding:14px 34px}
+.nav{background:var(--grape);color:#fff;padding:14px max(5vw,16px);padding-top:max(14px,env(safe-area-inset-top,0px));position:sticky;top:0;z-index:4}
+.nav .wrap{display:flex;align-items:center;gap:20px;max-width:1240px}
+.nav nav{display:flex;gap:22px;margin-left:auto}
+.nav nav a{color:#fff;text-decoration:none;font-weight:800;opacity:.9}
+.nav nav a:hover{opacity:1;text-decoration:underline}
+@media(max-width:640px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:800;font-size:20px}
+.hero{min-height:calc(100svh - 70px);display:flex;align-items:center;position:relative;padding-top:clamp(30px,5vw,70px)}
+.hero .wrap{max-width:1240px;width:100%;position:relative;z-index:1}
+.hero h1{margin-top:18px}
+.hero h1 .u{color:var(--lemon)}
+.blob{position:absolute;border-radius:50%;pointer-events:none}
+.b1{width:60vw;height:60vw;max-width:820px;max-height:820px;right:-18vw;top:-12vw;background:#6a3cf2}
+.b2{width:26vw;height:26vw;max-width:340px;max-height:340px;left:-8vw;bottom:-10vw;background:#ff4f9a;opacity:.9}
+#art{max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:30px;max-width:560px}
+.stats div{background:rgba(255,255,255,.12);border-radius:20px;padding:12px;font-size:14px;line-height:1.2}
+.stats b{display:block;font-family:Unbounded,sans-serif;font-size:clamp(22px,3vw,30px);color:#fff;margin-bottom:4px}
+@media(max-width:800px){#art{max-width:400px;margin:-10px auto 0}}
+.marq{background:var(--lemon);overflow:hidden;padding:16px 0;border-block:4px solid var(--ink)}
+.marq div{display:flex;gap:14px;width:max-content;animation:mq 60s linear infinite}
+.marq span{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(16px,2.2vw,22px);white-space:nowrap;color:var(--ink)}
+.marq span::after{content:"✦";margin-left:14px;color:var(--pink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.xl2{font-size:clamp(30px,5.6vw,60px);line-height:1.02;max-width:16ch}
+.sub{font-size:clamp(17px,2vw,20px);max-width:40em;color:var(--mut)}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
+.five>div{background:var(--p);border-radius:30px;padding:22px 18px;position:relative;min-height:230px;display:flex;flex-direction:column}
+.five .num{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-family:Unbounded,sans-serif;font-size:26px;font-weight:800;background:var(--c);color:#1e1240;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),inset 6px 6px 0 rgba(255,255,255,.35);margin-bottom:18px}
+.five h3{font-size:20px}.five p{margin:0;font-weight:800}.five small{margin-top:auto;padding-top:10px;color:var(--mut);font-size:13px}
+@media(max-width:980px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}.five>div:last-child{grid-column:1/-1}}
+@media(max-width:420px){.five{grid-template-columns:1fr}}
+.showc{background:var(--pink);color:#fff}
+.showc .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
+.showc .sub{color:#ffe6f1}
+@media(max-width:800px){.showc .wrap{grid-template-columns:1fr}}
+.incl.dark li::before{background:#fff}
+.phone{justify-self:center;width:min(320px,82vw);aspect-ratio:9/18.5;background:#1e1240;border-radius:46px;padding:12px;box-shadow:0 30px 0 rgba(30,18,64,.25),inset 0 0 0 3px #3a2b6e;transform:rotate(4deg)}
+.phone .scr{background:var(--blush);border-radius:36px;height:100%;overflow:hidden;display:flex;flex-direction:column}
+.ph1{background:var(--grape);color:#fff;padding:30px 16px 8px;text-align:left}
+.ph1 .pt{font-family:Unbounded,sans-serif;font-weight:800;font-size:21px;line-height:1.05;margin:10px 0}
+.ph1 .code b{width:34px;height:34px;font-size:15px;border-radius:11px}
+.ph1 .radar{margin-top:-6px}
+.ph2{padding:12px;display:grid;gap:8px}
+.mini{background:#fff;border-radius:16px;padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;font-size:13px;font-weight:800;color:var(--ink)}
+.mini b{font-family:Unbounded,sans-serif;color:var(--pink)}
+.mini i{grid-column:1/-1;height:6px;border-radius:6px;background:var(--grape);display:block}
+.pricing .xl2{margin-inline:auto;text-align:center}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:860px;margin:30px auto 0}
+.plan{background:#fff;border-radius:32px;padding:28px;box-shadow:0 10px 0 var(--line)}
+.plan.hot{background:var(--grape);color:#fff;box-shadow:0 10px 0 #2c0f8a}
+.plan .pp{font-family:Unbounded,sans-serif;font-size:42px;line-height:1;margin:6px 0 10px}
+.plan.hot .pp{color:var(--lemon)}
+.plan.hot .incl li::before{background:var(--pink);color:#fff}
+@media(max-width:700px){.plans{grid-template-columns:1fr}}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+/* питання */
+.top{background:var(--ink)}
+.segs i{background:repeating-linear-gradient(-45deg,var(--bc,var(--pink)) 0 8px,rgba(255,255,255,.35) 8px 16px)}
+.qband{background:var(--bp,var(--blush));min-height:calc(100svh - 66px)}
+.q{max-width:860px}
+.q h2{font-size:clamp(27px,5.2vw,44px);line-height:1.06}
+.kick{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--bc,var(--lav))}
+.opt{min-height:78px;font-size:19px;border-radius:26px;padding:16px 20px}
+.opt .k{width:42px;height:42px;border-radius:14px;font-size:17px}
+.show{font-size:clamp(22px,3.6vw,30px);border-radius:26px;padding:20px 24px;background:#fff;box-shadow:0 6px 0 rgba(30,18,64,.08)}
+.binto{background:var(--bc,var(--lemon));min-height:calc(100svh - 66px);display:flex;align-items:center}
+.binto .wrap{width:100%}
+.big{width:clamp(110px,22vw,170px);height:clamp(110px,22vw,170px);border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:inset -12px -16px 0 rgba(0,0,0,.08),0 16px 0 rgba(30,18,64,.15);font-size:clamp(56px,11vw,90px)}
+.binto h2{font-size:clamp(36px,7vw,72px)}
+/* результат */
+.rhero{min-height:82svh;display:flex;align-items:center;position:relative;overflow:hidden}
+.rhero .wrap{width:100%;max-width:1240px;position:relative}
+.rhero h1{font-size:clamp(42px,8vw,86px)}
+.rhero .radar{max-width:600px}
+.code b{width:58px;height:58px;font-size:26px;border-radius:18px;box-shadow:inset -5px -6px 0 rgba(0,0,0,.12),inset 5px 5px 0 rgba(255,255,255,.4),0 5px 0 rgba(0,0,0,.18)}
+.tops .pc{padding:26px;border-radius:30px}
+.tops .pc:first-child{background:var(--lemon);box-shadow:0 8px 0 var(--lemond)}
+.tops .pc:first-child .mbar{background:#fff}
+.pc .nm{font-size:19px;font-family:Unbounded,sans-serif;font-weight:800}
+.pct{font-size:32px}
+</style>
+</head>
+<body>
+<main id="app"><div class="band"><p>Завантажуємо тест «Компас»…</p></div></main>
+<div id="stage" aria-hidden="true"></div>
+
+<script>
+{
+/* ---------- дані ---------- */
+const CODES=['R','I','A','S','E','C'];
+const R={R:'Практик',I:'Дослідник',A:'Митець',S:'Наставник',E:'Лідер',C:'Організатор'};
+const RA={R:'Техніка',I:'Наука',A:'Мистецтво',S:'Люди',E:'Бізнес',C:'Порядок'};
+const RC={R:'#ff8a3d',I:'#35c3ff',A:'#ff4f9a',S:'#ffd23f',E:'#b18cff',C:'#7be0c3'};
+const RD={
+R:{w:'працювати з технікою',s:'працювати руками, з технікою і реальними речами',d:'Тобі подобається бачити справжній результат своєї роботи: зібрати, полагодити, змайструвати, виростити. Ти довіряєш тому, що можна потримати в руках і перевірити на практиці.',str:['Практичність і кмітливість','Вміння працювати руками й з технікою','Зосередженість на результаті'],env:'Майстерня, лабораторія, виробництво, природа: усе, де є «залізо» і живі задачі.',watch:'Іноді бракує терпіння до довгих обговорень і теорії. Пам\'ятай: добрий інженер уміє ще й пояснити свою ідею.',grow:['Гурток робототехніки, авіа- чи ракетомоделювання','Проєкти «зроби сам»: від Arduino до ремонту велосипеда','Технічні конкурси й виставки винахідників']},
+I:{w:'розбиратися, як усе влаштовано',s:'розбиратися, як усе влаштовано, і шукати відповіді',d:'Ти любиш питати «чому?» і докопуватися до суті. Тобі цікаві ідеї, факти, закономірності й задачі, над якими треба подумати.',str:['Аналітичне мислення','Допитливість і самостійність у навчанні','Вміння бачити закономірності'],env:'Лабораторії, дослідницькі центри, IT-команди, медицина: місця, де цінують точність і нові знання.',watch:'Ти можеш так зануритися в ідею, що забуваєш про дедлайни. Тренуй уміння доводити дослідження до результату.',grow:['Мала академія наук (МАН) і наукові конкурси','Олімпіади з математики, фізики, біології чи інформатики','Науково-популярні книжки та онлайн-курси (наприклад, на Prometheus)']},
+A:{w:'створювати нове',s:'вигадувати й створювати красиве та незвичне',d:'Ти бачиш світ по-своєму і любиш творити: малюнки, тексти, музику, відео, дизайн. Тобі важливо виражати себе і робити щось нове.',str:['Уява і креативність','Відчуття стилю','Вміння подивитися на задачу під іншим кутом'],env:'Студії, редакції, креативні агенції, театри, геймдев: де є свобода і простір для ідей.',watch:'Рутина і жорсткі правила можуть тебе виснажувати. Корисно навчитися планувати творчий процес і доводити проєкти до кінця.',grow:['Художня, музична чи театральна студія','Власне портфоліо: сторінка з роботами, канал, блог','Курси дизайну, монтажу або письма']},
+S:{w:'допомагати людям',s:'спілкуватися, допомагати й пояснювати людям',d:'Тобі важливі люди. Ти вмієш слухати, пояснювати й підтримувати, і тобі приємно, коли твоя допомога щось змінює в чиємусь житті.',str:['Емпатія і вміння слухати','Комунікація і пояснення','Командна робота'],env:'Школи, лікарні, соціальні проєкти, HR, психологія: де в центрі роботи людина.',watch:'Ти можеш брати на себе забагато чужих проблем. Вчися берегти власні сили і казати «ні».',grow:['Волонтерство і шкільне самоврядування','Наставництво молодших, вожатство в таборі','Курси психології, медіації, домедичної допомоги']},
+E:{w:'вести за собою',s:'вести за собою, домовлятися й запускати проєкти',d:'Ти любиш діяти, впливати і вести за собою. Тобі подобається запускати проєкти, домовлятися і досягати амбітних цілей.',str:['Ініціативність і лідерство','Вміння переконувати','Сміливість у рішеннях'],env:'Бізнес, стартапи, менеджмент, право, медіа: швидкі середовища з видимим результатом.',watch:'Поспіх і бажання все контролювати іноді заважають. Корисно вчитися слухати команду й перевіряти факти.',grow:['Шкільні бізнес-проєкти, ярмарки, стартап-табори','Дебати, Модель ООН, публічні виступи','Курси підприємництва і фінансової грамотності']},
+C:{w:'наводити лад і працювати з даними',s:'наводити лад, працювати з даними й системами',d:'Ти цінуєш порядок, ясні правила і точність. Тобі подобається, коли все сплановано, пораховано і працює як годинник.',str:['Організованість і відповідальність','Увага до деталей','Робота з даними й документами'],env:'Фінанси, логістика, аналітика, держслужба, великі компанії: де цінують систему і надійність.',watch:'Невизначеність може тебе тривожити. Тренуй гнучкість: інколи план треба змінити, і це нормально.',grow:['Таблиці й бази даних: Excel, Google Таблиці','Олімпіади з економіки чи математики','Організація шкільних подій: бюджет, графік, списки']}
+};
+const AB={logic:'Логіка',numeric:'Числа',verbal:'Слова',spatial:'Простір',attention:'Уважність'};
+const ABD={logic:'бачити зв\'язки, робити висновки, розв\'язувати задачі крок за кроком',numeric:'швидко рахувати, працювати з відсотками й пропорціями',verbal:'розуміти значення слів, будувати аналогії, точно формулювати думки',spatial:'уявляти фігури, подумки їх повертати, читати креслення',attention:'помічати дрібниці й не губити деталі'};
+const ST={T:['Самостійність','Командність'],N:['Стабільність','Новизна'],L:['Виконавець','Лідер'],D:['Широкий погляд','Ретельність']};
+const STD={
+T:['Тобі краще працюється наодинці або в маленькій команді, у тиші й зосередженості.','Тобі по-справжньому подобається працювати з людьми: команда тебе заряджає.'],
+N:['Ти цінуєш передбачуваність і перевірені способи. Тобі комфортно, коли є план.','Тобі швидко стає нудно від одного й того самого, тож тебе тягне до нових задач.'],
+L:['Тобі ближче якісно робити свою частину, ніж керувати іншими.','Ти легко береш ініціативу і не боїшся відповідати за рішення.'],
+D:['Ти бачиш загальну картину і не застрягаєш на дрібницях.','Ти помічаєш деталі й доводиш справи до кінця.']};
+const VL={money:'Дохід',help:'Користь людям',create:'Творчість',stable:'Стабільність',free:'Свобода'};
+const VLD={money:'гідна оплата праці й можливість добре заробляти',help:'відчуття, що твоя робота допомагає людям',create:'можливість вигадувати нове і втілювати свої ідеї',stable:'надійність, зрозумілі правила і впевненість у завтрашньому дні',free:'гнучкий графік і право самому вирішувати, як працювати'};
+
+const SCEN=[
+['Вільна субота. Що обереш?',[['Зібрати або полагодити щось власними руками','R'],['Подивитися науково-популярне відео чи провести дослід','I'],['Малювати, знімати відео або писати музику','A'],['Зустрітися з друзями і комусь допомогти','S']]],
+['У шкільному проєкті ти швидше…',[['Керую командою і виступаю на захисті','E'],['Веду таблицю завдань і стежу за термінами','C'],['Шукаю інформацію і перевіряю ідеї','I'],['Роблю макет або робочу модель','R']]],
+['На який гурток записався б?',[['Робототехніка','R'],['Театр або дизайн','A'],['Волонтерський загін','S'],['Клуб юних підприємців','E']]],
+['Що тобі найбільше подобається в іграх?',[['Будувати й покращувати свою базу','R'],['Розгадувати головоломки','I'],['Створювати персонажа і його стиль','A'],['Торгувати й домовлятися з іншими','E']]],
+['Друг просить про допомогу. Що в тебе вийде найкраще?',[['Полагодити велосипед чи телефон','R'],['Пояснити складну тему перед контрольною','S'],['Розкласти по поличках його витрати','C'],['Вигадати оригінальний подарунок','A']]],
+['Яку статтю відкриєш першою?',[['«Як влаштовані чорні діри»','I'],['«Як школяр запустив власний бізнес»','E'],['«10 способів навести лад у справах»','C'],['«Як психологи допомагають людям»','S']]],
+['Літня підробітка. Куди підеш?',[['Помічником у майстерню або на ферму','R'],['Вожатим у дитячий табір','S'],['Продавцем або промоутером','E'],['Асистентом в офіс: документи й бази','C']]],
+['Що найбільше подобається на уроках?',[['Лабораторні й досліди','I'],['Твори та малюнки','A'],['Обговорення в групах','S'],['Задачі з чітким алгоритмом','C']]],
+['Як ти зазвичай ухвалюєш рішення?',[['Аналізую факти й цифри','I'],['Слухаю інтуїцію і почуття','A'],['Раджуся з людьми','S'],['Вирішую швидко і беру відповідальність','E']]],
+['Професія мрії на один день:',[['Інженер на космодромі','R'],['Науковець у лабораторії','I'],['Режисер кліпу','A'],['Директор стартапу','E']]],
+['Що тобі вдається легше, ніж іншим?',[['Акуратно доробляти рутинну роботу','C'],['Довго вислуховувати людей','S'],['Годинами майструвати руками','R'],['Ризикувати, коли не все зрозуміло','E']]],
+['Тобі подарували 2000 грн. Що зробиш?',[['Куплю інструменти чи конструктор','R'],['Вкладу, щоб примножити','E'],['Складу план і частину відкладу','C'],['Оплачу заняття з малювання чи музики','A']]]
+];
+
+const ACTS={
+R:['Збирати меблі чи модель за схемою','Ремонтувати велосипед, самокат або гаджет','Працювати в саду чи на городі','Керувати дроном або радіокерованою машинкою','Паяти прості електронні схеми'],
+I:['Розв\'язувати складні задачі з математики','Проводити досліди в лабораторії','Читати про космос, мозок чи нові технології','З\'ясовувати, чому щось не працює, і знаходити причину','Вивчати, як влаштовані живі організми'],
+A:['Малювати або створювати дизайн','Писати історії, вірші чи сценарії','Грати на музичному інструменті або співати','Знімати й монтувати відео','Вигадувати костюми, інтер\'єр або образ'],
+S:['Пояснювати однокласникам складну тему','Доглядати за малюками або літніми людьми','Вислуховувати друга й підтримувати його','Брати участь у волонтерських акціях','Допомагати новенькому влитися в клас'],
+E:['Організовувати шкільний захід','Продавати щось на ярмарку','Виступати перед аудиторією','Переконувати інших у своїй ідеї','Керувати командою в проєкті'],
+C:['Складати розклад і планувати справи','Вести таблицю витрат або оцінок','Перевіряти текст на помилки','Наводити лад у файлах і папках','Працювати за чіткою інструкцією']};
+const ACT=[];for(let i=0;i<5;i++)CODES.forEach(c=>ACT.push([ACTS[c][i],c]));
+
+const P0=[[1,1,1],[1,0,0],[0,1,0]],CW=[[0,1,1],[1,0,1],[0,0,1]],CCW=[[1,0,0],[1,0,1],[1,1,0]],MIR=[[1,1,1],[0,0,1],[0,1,0]],R180=[[0,1,0],[0,0,1],[1,1,1]];
+const g=m=>'<svg class="gsvg" viewBox="0 0 66 66" aria-hidden="true">'+m.flatMap((r,y)=>r.map((v,x)=>`<rect class="${v?'f':'e'}" x="${x*22+1}" y="${y*22+1}" width="20" height="20" rx="5"/>`)).join('')+'</svg>';
+const TASKS=[
+{a:'logic',q:'Яке число наступне?',show:'2, 6, 12, 20, 30, ?',o:['40','42','44','36'],c:1},
+{a:'numeric',q:'Футболка коштувала 1200 грн. Знижка 25%. Скільки вона коштує тепер?',o:['950 грн','875 грн','900 грн','1000 грн'],c:2},
+{a:'verbal',q:'Добери пару за аналогією.',show:'Лікар : лікарня = вчитель : ?',o:['урок','школа','учень','дошка'],c:1},
+{a:'spatial',q:'Поверни фігуру на 90° за годинниковою стрілкою. Що вийде?',fig:g(P0),grid:1,o:[g(CCW),g(MIR),g(CW),g(R180)],c:2},
+{a:'attention',q:'У якій парі рядки НЕ збігаються?',o:['А1Б2В3 і А1Б2В3','КЛМ-447 і КЛМ-447','ZX-9081 і ZX-9018','РТ5РТ5 і РТ5РТ5'],c:2},
+{a:'logic',q:'Усі кванти — блики. Жоден блик не буває зеленим. Що точно правильно?',o:['Деякі кванти зелені','Усі блики — кванти','Жоден квант не зелений','Нічого сказати не можна'],c:2},
+{a:'numeric',q:'Потяг проїхав 240 км за 3 години. Скільки він проїде за 5 годин з тією самою швидкістю?',o:['360 км','420 км','480 км','400 км'],c:3},
+{a:'verbal',q:'Яке слово зайве?',o:['сміливий','відважний','обережний','хоробрий'],c:2},
+{a:'spatial',q:'Аркуш паперу склали навпіл, потім ще раз навпіл і проткнули наскрізь один раз. Скільки дірок буде на розгорнутому аркуші?',o:['2','3','4','8'],c:2},
+{a:'attention',q:'Скільки літер «А» в цьому слові?',show:'БАРАБАНЩИЦЯ',o:['3','4','5','6'],c:0},
+{a:'logic',q:'Сьогодні середа. Який день тижня буде через 10 днів?',o:['п\'ятниця','субота','неділя','четвер'],c:1},
+{a:'numeric',q:'У класі 30 учнів, 40% з них хлопці. Скільки в класі дівчат?',o:['12','16','18','20'],c:2},
+{a:'verbal',q:'Яке слово найближче за значенням до слова «прудкий»?',o:['повільний','швидкий','сильний','легкий'],c:1},
+{a:'spatial',q:'Кімната має форму прямокутника 4 м на 3 м. Скільки квадратних метрів ламінату потрібно на всю підлогу?',o:['7 м²','12 м²','14 м²','24 м²'],c:1},
+{a:'attention',q:'Скільки разів трапляється цифра 7?',show:'17 · 727 · 3707 · 717',o:['5','6','7','8'],c:1}
+];
+
+const STY=[
+['Мені краще працюється в команді, ніж наодинці','T',1],
+['Мені швидко набридає робити одне й те саме','N',1],
+['У групі я часто беру ініціативу на себе','L',1],
+['Я помічаю дрібні помилки, які інші пропускають','D',1],
+['Люблю довго працювати сам(а) в тиші','T',-1],
+['Люблю, коли все йде за планом і без сюрпризів','N',-1],
+['Мені легко переконувати інших','L',1],
+['Я доводжу справи до кінця, навіть нудні','D',1],
+['Мене заряджає спілкування з новими людьми','T',1],
+['Із задоволенням пробую нове, навіть якщо може не вийти','N',1],
+['Мені комфортніше виконувати, ніж керувати','L',-1],
+['Часто роблю все в останній момент','D',-1],
+['Після гучної компанії мені треба побути наодинці','T',-1],
+['Віддаю перевагу перевіреним способам','N',-1],
+['Не боюся ухвалювати рішення за всю групу','L',1],
+['Люблю, коли речі лежать на своїх місцях','D',1]
+];
+
+const VQ=[
+[['money','Добре заробляти'],['help','Щодня бачити, що допомагаєш людям']],
+[['create','Вигадувати нове, навіть якщо платять менше'],['money','Стабільно високий дохід']],
+[['money','Шанс заробити дуже багато, але з ризиком'],['stable','Надійна зарплата без сюрпризів']],
+[['free','Менше грошей, але сам вирішуєш, коли працювати'],['money','Більше грошей, але суворий графік']],
+[['help','Лікувати, навчати, підтримувати'],['create','Створювати красиве й незвичне']],
+[['stable','Спокійна передбачувана робота'],['help','Важлива справа, навіть якщо буває важко']],
+[['help','Бути поруч із тими, кому потрібна допомога'],['free','Працювати з будь-якої точки світу']],
+[['create','Щодня нові задачі'],['stable','Зрозумілі задачі і чіткі правила']],
+[['create','Робити проєкти, якими можна пишатися'],['free','Працювати на себе, без начальника']],
+[['stable','Велика компанія і соціальні гарантії'],['free','Власний проєкт і повна свобода']]
+];
+
+/* назва | інтереси | здібності | стиль | цінності | зарплата, тис. грн | майбутнє | 4-й предмет НМТ | день | як почати */
+const PR=`Програміст|IRC|logic numeric|N+ D+|money free|40–150|1|англійська мова|Пише й перевіряє код, обговорює задачі з командою, шукає та виправляє помилки.|Онлайн-курс програмування, олімпіада з інформатики, власний міні-застосунок
+Інженер-робототехнік|RIC|spatial logic|N+ D+|create money|30–90|1|фізика|Проєктує роботів, збирає й тестує прототипи, програмує їхні рухи.|Гурток робототехніки, набір Arduino, змагання роботів
+Аналітик даних|ICE|numeric logic|D+ T-|money free|35–120|1|англійська мова|Збирає дані, шукає закономірності, будує графіки й пояснює команді, що робити далі.|Google Таблиці, основи Python, олімпіада з математики
+ML-інженер (штучний інтелект)|IRC|logic numeric|N+ D+|money create|60–200|1|англійська мова|Навчає нейромережі, готує дані, перевіряє, наскільки точно модель розв'язує задачу.|Python, онлайн-курси з машинного навчання, конкурси з даних
+Лікар|ISR|attention verbal|D+ T+|help stable|15–60|0|біологія або хімія|Приймає пацієнтів, ставить діагноз за симптомами й аналізами, призначає лікування.|МАН (секція медицини), курс домедичної допомоги, олімпіада з біології
+Медсестра / медбрат|SRC|attention verbal|T+ D+|help stable|12–30|0|біологія|Доглядає за пацієнтами, робить процедури, стежить за самопочуттям і допомагає лікарю.|Волонтерство, курс домедичної допомоги
+Психолог|SIA|verbal attention|T+ N+|help free|15–60|0|біологія або англійська мова|Проводить консультації, допомагає людям розібратися в почуттях і впоратися з труднощами.|Книжки з психології, шкільна служба порозуміння
+Вчитель|SAE|verbal logic|T+ L+|help stable|12–25|0|предмет, який хочеш викладати|Готує й веде уроки, перевіряє роботи, підтримує учнів і спілкується з батьками.|Наставництво молодших, репетиторство, шкільні гуртки
+Біотехнолог|IRC|logic attention|D+ N+|create help|20–60|1|біологія або хімія|Працює в лабораторії з клітинами й мікроорганізмами, створює ліки та нові матеріали.|МАН, олімпіади з біології й хімії
+Генетичний консультант|ISC|verbal logic|T+ D+|help stable|20–60|1|біологія|Вивчає результати ДНК-тестів і пояснює людям ризики та як про себе подбати.|Олімпіада з біології, науково-популярні книжки про генетику
+Еколог|IRS|attention logic|N+ T+|help free|15–40|1|біологія або географія|Бере проби води й ґрунту, оцінює вплив підприємств на природу, пропонує рішення.|Екологічний гурток, громадські екоініціативи
+Архітектор|ARI|spatial numeric|N+ D+|create money|25–90|0|фізика або англійська мова, творчий конкурс|Вигадує будівлі, робить креслення і 3D-моделі, погоджує проєкт із замовником та інженерами.|Художня студія, SketchUp або Blender
+UX/UI-дизайнер|AIE|spatial verbal|N+ T+|create free|30–110|1|англійська мова|Вивчає, як люди користуються застосунками, малює екрани й тестує їх на користувачах.|Figma, редизайн улюбленого застосунку як вправа
+Графічний дизайнер|ARC|spatial attention|N+ T-|create free|20–70|0|англійська мова, творчий конкурс|Створює логотипи, афіші й упаковку, добирає шрифти й кольори.|Портфоліо, курси графічного дизайну
+Журналіст|ASE|verbal attention|N+ T+|free create|15–50|0|українська література|Шукає теми, бере інтерв'ю, пише тексти й знімає відео для медіа.|Шкільна газета, власний блог чи канал
+Режисер / відеопродюсер|AES|verbal spatial|N+ L+|create free|20–100|0|українська література, творчий конкурс|Пише сценарій, керує зйомкою й монтажем, збирає команду під проєкт.|Знімати короткі ролики, курси монтажу
+Саунд-дизайнер / музикант|ARI|attention spatial|N+ T-|create free|15–80|0|англійська мова, творчий конкурс|Записує й зводить звук, створює музику та ефекти для ігор, фільмів і реклами.|Музична школа, програми для запису звуку
+Маркетолог|EAC|verbal numeric|N+ T+|money create|25–90|0|англійська мова|Вивчає покупців, вигадує рекламні кампанії й рахує, які з них спрацювали.|Вести соцмережі шкільного проєкту
+Підприємець|EAR|logic verbal|L+ N+|money free|від 0 до ∞|0|англійська мова|Шукає ідею, збирає команду, залучає гроші, продає продукт і відповідає за все.|Шкільні ярмарки, стартап-табори, курс фінансової грамотності
+Менеджер проєктів|ECS|logic verbal|L+ T+|money stable|35–110|0|англійська мова|Складає план, розподіляє задачі, стежить за термінами й розв'язує проблеми команди.|Організувати шкільну подію від початку до кінця
+Юрист|ECI|verbal logic|D+ L+|money stable|20–90|0|англійська мова|Вивчає закони й договори, консультує клієнтів, захищає їхні інтереси в суді.|Дебати, олімпіада з правознавства
+Фінансовий аналітик|CIE|numeric attention|D+ T-|money stable|30–100|0|англійська мова|Аналізує звіти компаній, рахує ризики й прибуток, радить, куди вкладати гроші.|Олімпіада з економіки, курс фінансової грамотності
+Бухгалтер|CEI|numeric attention|D+ N-|stable money|15–40|0|англійська мова або географія|Веде облік грошей компанії, готує звіти й стежить, щоб усе було за законом.|Excel або Google Таблиці, вести сімейний бюджет
+Логіст|CER|numeric logic|D+ L+|stable money|20–60|0|географія|Планує, як доставити вантажі швидко й дешево, будує маршрути, розв'язує зриви.|Ігри-стратегії, таблиці, олімпіада з географії
+Інженер-будівельник|RIC|spatial numeric|D+ T+|stable money|25–70|1|фізика|Розраховує конструкції, контролює будівництво, перевіряє якість робіт. Відбудова робить професію дуже потрібною.|Креслення, 3D-моделювання, гурток фізики
+Пілот|RIC|spatial attention|D+ L+|money stable|40–150|0|фізика або англійська мова|Готує літак до рейсу, керує ним, спілкується з диспетчерами, стежить за погодою.|Авіамоделювання, авіасимулятори, англійська
+Механік електромобілів|RIC|spatial attention|D+ T-|stable free|20–55|1|фізика|Діагностує електромобілі, ремонтує батареї й електроніку, оновлює програми.|Гурток електроніки, ремонт техніки вдома
+Кухар / шеф|RAE|attention spatial|N+ T+|create free|15–60|0|для фахового коледжу НМТ не обов'язкове|Вигадує страви, готує, керує кухнею і стежить за якістю продуктів.|Готувати вдома, кулінарні майстер-класи
+Фахівець з кібербезпеки|ICR|logic attention|D+ N+|money stable|40–150|1|англійська мова|Шукає вразливості в системах, відбиває атаки, навчає колег захищатися.|Змагання CTF, курси з комп'ютерних мереж
+Перекладач|ACS|verbal attention|D+ T-|free create|15–60|0|англійська або інша іноземна мова|Перекладає тексти, книжки й перемовини, добирає точні слова і зберігає стиль.|Друга іноземна мова, переклад улюблених статей
+HR-фахівець|SEC|verbal attention|T+ L+|help stable|20–60|0|англійська мова|Шукає кандидатів, проводить співбесіди, допомагає новачкам, стежить за атмосферою в команді.|Шкільне самоврядування, організація подій
+Геймдизайнер|AIR|spatial logic|N+ T+|create free|30–110|1|англійська мова|Вигадує правила й рівні ігор, збирає прототипи, тестує їх на гравцях.|Unity або Godot, геймджеми
+Агроном / агротехнолог|RIS|attention logic|D+ N+|help stable|20–60|1|біологія або географія|Вирощує врожай з дронами й датчиками, добирає добрива, планує сівозміну.|Шкільна теплиця, екогурток
+Ветеринар|RIS|attention verbal|D+ T+|help stable|15–50|0|біологія або хімія|Оглядає й лікує тварин, робить операції, пояснює власникам, як доглядати.|Волонтерство в притулку для тварин
+Інженер відновлюваної енергетики|RIC|numeric spatial|D+ N+|help money|30–90|1|фізика|Проєктує сонячні й вітрові станції, рахує вироблення, стежить за обладнанням.|Гурток фізики, шкільний проєкт з енергозбереження
+Оператор дронів|RCI|spatial attention|D+ L-|free money|20–70|1|фізика|Знімає місцевість з повітря, обстежує поля й будівництва, обробляє карти.|Гурток дронів, симулятори польотів
+Рятувальник ДСНС|RSE|attention spatial|T+ D+|help stable|15–35|0|фізика або біологія|Чергує й виїжджає на виклики: гасить пожежі, рятує людей, розбирає завали.|Спорт, курс домедичної допомоги
+Продакт-менеджер|EIC|logic verbal|L+ N+|money create|60–200|1|англійська мова|Вирішує, яким буде продукт: вивчає користувачів, ставить задачі команді, стежить за метриками.|Власний міні-продукт, хакатони
+Фармацевт|CIS|attention numeric|D+ N-|stable help|13–30|0|хімія або біологія|Консультує в аптеці, стежить за зберіганням і термінами придатності ліків.|Олімпіада з хімії
+Космічний інженер|IRC|numeric spatial|D+ N+|create stable|25–80|1|фізика|Проєктує вузли супутників і ракет, проводить розрахунки та випробування.|Ракетомоделювання, МАН
+Івент-менеджер|ESA|verbal attention|T+ N+|create free|15–60|0|англійська мова|Вигадує й проводить заходи: шукає майданчик і підрядників, стежить за таймінгом.|Шкільні свята й концерти
+Автор контенту / блогер|AES|verbal attention|N+ L+|free create|від 0 до 100+|0|українська література або англійська мова|Вигадує ідеї, знімає й монтує ролики, спілкується з підписниками і брендами.|Власний канал, курс сторітелінгу
+Фізичний терапевт|SRI|attention spatial|T+ D+|help stable|15–45|1|біологія|Допомагає людям після травм відновити рухи, складає вправи і стежить за прогресом.|Спортивна секція, анатомія, волонтерство
+Біоінженер-протезист|RIS|spatial attention|D+ N+|help create|20–60|1|фізика або біологія|Створює й налаштовує протези, використовує 3D-друк і електроніку.|3D-друк, гурток електроніки
+Інженер-енергетик|RIC|numeric spatial|D+ T+|stable money|25–70|1|фізика|Проєктує й обслуговує енергомережі, генератори та підстанції.|Гурток електроніки, олімпіада з фізики
+Державний службовець|CES|verbal logic|D+ N-|stable help|15–45|0|англійська мова або географія|Готує документи й рішення, аналізує, як закони впливають на людей.|Шкільне самоврядування, дебати
+Соціальний працівник|SEC|verbal attention|T+ D+|help stable|10–25|0|біологія або українська література|Допомагає родинам у складних обставинах, переселенцям, людям похилого віку.|Волонтерство, допомога в громаді
+Фотограф|ARE|spatial attention|N+ T-|create free|15–80|0|англійська мова, творчий конкурс|Знімає людей, події, товари; обробляє фото і веде портфоліо.|Знімати щодня, курси фотографії
+3D-художник / аніматор|ARI|spatial attention|N+ T-|create free|30–100|1|англійська мова, творчий конкурс|Створює персонажів і анімацію для ігор, мультфільмів і реклами.|Blender, художня студія
+Тестувальник ПЗ (QA)|CIR|attention logic|D+ T+|stable money|30–90|1|англійська мова|Перевіряє застосунки, шукає помилки й описує їх, щоб розробники виправили.|Спробуй знайти й описати баг в улюбленій грі
+Спортивний тренер|SRE|attention spatial|T+ L+|help free|12–50|0|біологія|Тренує спортсменів, складає програми, мотивує і стежить за здоров'ям.|Спортивна секція, допомога тренеру з молодшими
+Науковець-дослідник|IAR|logic numeric|N+ T-|create free|15–60|1|фізика, хімія або біологія|Ставить експерименти, пише статті, перевіряє гіпотези, працює з міжнародними командами.|МАН, олімпіади, наукові табори
+Менеджер з продажу|ESC|verbal numeric|T+ L+|money free|20–80|0|англійська мова|Знаходить клієнтів, розповідає про продукт, домовляється про угоди.|Шкільні ярмарки, курс переговорів
+Дизайнер інтер'єру|AER|spatial attention|N+ T+|create money|20–70|0|англійська мова, творчий конкурс|Планує простір, добирає меблі, кольори й світло під замовника.|SketchUp, художня студія`.split('\n').map(l=>{const[n,r,a,s,v,sal,f,nmt,day,start]=l.split('|');return{n,r:[...r],a:a.split(' '),s:s.split(' ').map(x=>[x[0],x[1]==='+'?1:-1]),v:v.split(' '),sal,f:f==='1',nmt,day,start}});
+
+const BL=[
+{id:'sc',t:'Ситуації',d:'12 життєвих ситуацій. Обирай те, що ближче саме тобі, а не те, що «правильно». Тут немає неправильних відповідей.',n:SCEN.length,m:3,src:'Модель інтересів Голланда (RIASEC)'},
+{id:'ac',t:'Заняття',d:'30 коротких занять. Оціни кожне: наскільки тобі це подобається або сподобалося б? Не думай довго, перша реакція найточніша.',n:ACT.length,m:5,src:'Як в O*NET Interest Profiler'},
+{id:'ab',t:'Здібності',d:'15 міні-задач на логіку, числа, слова, простір та уважність. Не поспішай, але й не застрягай: якщо не знаєш, обери навмання.',n:TASKS.length,m:7,src:'Короткі задачі на мислення'},
+{id:'st',t:'Характер',d:'16 тверджень про те, як ти любиш працювати. Наскільки кожне з них про тебе?',n:STY.length,m:3,src:'Робочий стиль, як у Truity'},
+{id:'va',t:'Цінності',d:'10 пар. У кожній обери, що для тебе важливіше в майбутній роботі. Буває складно, і це нормально.',n:VQ.length,m:2,src:'Що мотивує тебе в роботі'}];
+const TOTAL=BL.reduce((s,b)=>s+b.n,0),MIN=BL.reduce((s,b)=>s+b.m,0);
+const PRICE=199,OLD=399;
+
+/* ---------- стан ---------- */
+const KEY='kompas-ua-1';
+const blank=()=>({s:'intro',b:0,i:0,name:'',paid:false,ans:{sc:[],ac:[],ab:[],st:[],va:[]}});
+let st=blank();
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const LOCK='<svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><rect x="1" y="8" width="14" height="10" rx="3" fill="#1e1240"/><path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#1e1240" stroke-width="2.4"/></svg>';
+
+/* ---------- ілюстрація ---------- */
+const DEFS=`<defs>
+<radialGradient id="gP" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff9cc6"/><stop offset="1" stop-color="#e8307f"/></radialGradient>
+<radialGradient id="gY" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#f5b800"/></radialGradient>
+<radialGradient id="gS" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#9be3ff"/><stop offset="1" stop-color="#139fe0"/></radialGradient>
+<radialGradient id="gO" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffc08f"/><stop offset="1" stop-color="#f26a12"/></radialGradient>
+<radialGradient id="gL" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#dcc8ff"/><stop offset="1" stop-color="#8f63f5"/></radialGradient>
+<radialGradient id="gM" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#b9f5e2"/><stop offset="1" stop-color="#36c79c"/></radialGradient>
+<radialGradient id="gW" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe3f0"/></radialGradient>
+<linearGradient id="gRing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#f0a800"/></linearGradient>
+<linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a52ff"/><stop offset="1" stop-color="#4a1fcf"/></linearGradient>
+</defs>`;
+const GR={R:'gO',I:'gS',A:'gP',S:'gY',E:'gL',C:'gM'};
+const ball=(x,y,r,gid,t)=>`<g><ellipse cx="${x+r*.25}" cy="${y+r*1.05}" rx="${r*.8}" ry="${r*.18}" fill="#2a0c8a" opacity=".35"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${gid})"/><ellipse cx="${x-r*.35}" cy="${y-r*.42}" rx="${r*.32}" ry="${r*.2}" fill="#fff" opacity=".75" transform="rotate(-30 ${x-r*.35} ${y-r*.42})"/>${t||''}</g>`;
+function art(){
+  const cx=300,cy=290;
+  const lab=CODES.map((k,i)=>{const a=(i*60-90)*Math.PI/180;const x=cx+205*Math.cos(a),y=cy+205*Math.sin(a);
+    return ball(+x.toFixed(1),+y.toFixed(1),44,GR[k],`<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="24" fill="#1e1240">${k}</text><text x="${x.toFixed(1)}" y="${(y+23).toFixed(1)}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="12.5" fill="#1e1240">${RA[k]}</text>`)}).join('');
+  const ticks=Array.from({length:36},(_,i)=>{const a=i*10*Math.PI/180,r1=i%3?104:96;return `<line x1="${(cx+r1*Math.cos(a)).toFixed(1)}" y1="${(cy+r1*Math.sin(a)).toFixed(1)}" x2="${(cx+112*Math.cos(a)).toFixed(1)}" y2="${(cy+112*Math.sin(a)).toFixed(1)}" stroke="#c9b8ff" stroke-width="${i%3?2:4}" stroke-linecap="round"/>`}).join('');
+  const candy=(x,y,s,gid,rot)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-30 0 L-52 -16 L-50 16Z" fill="url(#${gid})"/><path d="M30 0 L52 -16 L50 16Z" fill="url(#${gid})"/><ellipse cx="0" cy="0" rx="32" ry="24" fill="url(#${gid})"/><path d="M-14 -20 C-4 -6,-4 6,-14 20 M2 -24 C12 -8,12 8,2 24" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none"/></g>`;
+  const lolli=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="20" width="8" height="80" rx="4" fill="#fff"/><circle r="40" fill="url(#gP)"/><path d="M0 0 m-6 0 a6 6 0 1 1 12 0 a13 13 0 1 1 -26 0 a20 20 0 1 1 40 0 a27 27 0 1 1 -54 0" stroke="#fff" stroke-width="6" fill="none" opacity=".8"/></g>`;
+  const star=(x,y,s,f)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -30 L9 -9 L31 -8 L14 6 L20 28 L0 15 L-20 28 L-14 6 L-31 -8 L-9 -9Z" fill="${f}" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linejoin="round"/>`;
+  return `<svg id="art" viewBox="0 0 600 600" role="img" aria-label="Об'ємний цукерковий компас із шістьма кульками-напрямами: техніка, наука, мистецтво, люди, бізнес, порядок">${DEFS}
+  <g class="float2">${candy(70,90,1,'gY',-20)}${lolli(540,110,.7)}${star(520,520,1.1,'#ffd23f')}${candy(80,520,.8,'gS',25)}<circle cx="560" cy="300" r="10" fill="#fff" opacity=".7"/><circle cx="40" cy="300" r="7" fill="#ffd23f"/></g>
+  <ellipse cx="${cx+20}" cy="${cy+250}" rx="190" ry="22" fill="#2a0c8a" opacity=".45"/>
+  <circle cx="${cx}" cy="${cy}" r="248" fill="url(#gBody)"/>
+  <path d="M${cx-200} ${cy-110} A230 230 0 0 1 ${cx-40} ${cy-232}" stroke="#fff" stroke-opacity=".35" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <circle cx="${cx+6}" cy="${cy+10}" r="140" fill="#2a0c8a" opacity=".35"/>
+  <circle cx="${cx}" cy="${cy}" r="140" fill="url(#gRing)"/>
+  <circle cx="${cx}" cy="${cy}" r="122" fill="url(#gW)"/>
+  ${ticks}
+  <g id="needle"><path d="M${cx} ${cy-96} L${cx+22} ${cy} L${cx} ${cy+16} L${cx-22} ${cy}Z" fill="#ff4f9a"/><path d="M${cx} ${cy-96} L${cx+22} ${cy} L${cx} ${cy+16}Z" fill="#c92a71"/><path d="M${cx} ${cy+96} L${cx+22} ${cy} L${cx} ${cy-16} L${cx-22} ${cy}Z" fill="#5a2be0"/><path d="M${cx} ${cy+96} L${cx-22} ${cy} L${cx} ${cy-16}Z" fill="#3f17b0"/></g>
+  ${ball(cx,cy,18,'gY')}
+  <ellipse cx="${cx-50}" cy="${cy-70}" rx="40" ry="16" fill="#fff" opacity=".55" transform="rotate(-35 ${cx-50} ${cy-70})"/>
+  <g class="float">${lab}</g></svg>`;
+}
+
+/* приклад профілю для макета телефону на головній */
+const DEMO_INTS={R:.3,I:.95,A:.85,S:.6,E:.25,C:.35};
+function phone(){
+  const tops=[['Науковець-дослідник',96],['UX/UI-дизайнер',91],['Біотехнолог',88]];
+  return `<div class="phone" aria-label="Приклад екрана результату на телефоні"><div class="scr">
+   <div class="ph1"><span class="chip">Твій результат</span><div class="pt">Дослідник-митець</div>${codeChips(['I','A','S'])}${radarSVG(DEMO_INTS,{small:1})}</div>
+   <div class="ph2">${tops.map(([n,p],j)=>`<div class="mini"><span>${j+1}. ${n}</span><b>${p}%</b><i style="width:${p}%"></i></div>`).join('')}</div></div></div>`;
+}
+
+/* ---------- екрани ---------- */
+function intro(){
+  const has=saved&&saved.s&&saved.s!=='intro'&&saved.ans&&saved.ans.ac;
+  const done=has?Object.values(saved.ans).reduce((s,a)=>s+a.filter(x=>x!=null).length,0):0;
+  const sample=['Програміст','Лікар','Архітектор','UX/UI-дизайнер','Психолог','Інженер-робототехнік','Юрист','Біотехнолог','Пілот','Маркетолог','Еколог','Геймдизайнер','Ветеринар','Журналіст','Фахівець з кібербезпеки','Підприємець','Фізичний терапевт','Аналітик даних','3D-художник','Логіст'];
+  app.innerHTML=`<header class="nav"><div class="wrap"><span class="logo">${ball0()}Компас</span><nav><a href="#how">Як це працює</a><a href="#price">Звіт</a></nav><button class="btn sm" id="go0">Пройти тест</button></div></header>
+  <section class="band hero"><div class="blob b1"></div><div class="blob b2"></div><div class="wrap">
+  <div><span class="chip">Профорієнтація для 12–18 років</span><h1>Знайди професію, яка <span class="u">твоя</span></h1>
+  <p class="lead">Великий тест на ${TOTAL} запитання: інтереси, здібності, характер і цінності. На виході твій тип, рейтинг із ${PR.length} професій і план, з чого почати.</p>
+  <div class="row">${has?`<button class="btn xl" id="cont">Продовжити (${done} з ${TOTAL})</button><button class="btn w" id="go">Почати спочатку</button>`:`<button class="btn xl" id="go">Пройти тест безкоштовно</button>`}<button class="btn y" id="demo">Приклад результату</button></div>
+  <div class="stats"><div><b>${TOTAL}</b>запитання</div><div><b>~${MIN}</b>хвилин</div><div><b>${PR.length}</b>професій</div><div><b>5</b>частин</div></div></div>
+  ${art()}</div></section>
+  <div class="marq" aria-hidden="true"><div>${[...sample,...sample].map(n=>`<span>${n}</span>`).join('')}</div></div>
+  <section class="band" id="how"><div class="wrap">
+   <h2 class="xl2">П'ять частин тесту</h2><p class="sub">Ми зібрали найкраще з трьох відомих підходів: модель Голланда з O*NET, рейтинг професій як у CareerExplorer і докладний звіт як у Truity.</p>
+   <div class="five">${BL.map((b,i)=>`<div style="--c:${BC[i][0]};--p:${BC[i][1]}"><span class="num">${i+1}</span><h3>${b.t}</h3><p>${b.n} запитань · ${b.m} хв</p><small>${b.src}</small></div>`).join('')}</div>
+  </div></section>
+  <section class="band showc"><div class="wrap">
+   <div><h2 class="xl2">Результат, який хочеться показати друзям</h2><p class="sub">Одразу після тесту ти бачиш свій тип, радар інтересів і топ-3 професії з відсотком збігу. Безкоштовно.</p>
+   <ul class="incl dark"><li><span><b>Тип за Голландом</b> із трьох літер, наприклад IAS</span></li><li><span><b>Радар</b> за шістьма напрямами</span></li><li><span><b>Топ-3 професії</b> з поясненням, чому саме вони</span></li></ul></div>
+   ${phone()}</div></section>
+  <section class="band pricing" id="price"><div class="wrap">
+   <h2 class="xl2">Безкоштовно чи повний звіт</h2>
+   <div class="plans"><div class="plan"><h3>Безкоштовно</h3><p class="pp">0 грн</p><ul class="incl"><li><span>Тип і радар інтересів</span></li><li><span>Топ-3 професії</span></li><li><span>Повторне проходження</span></li></ul></div>
+   <div class="plan hot"><span class="chip">Найпопулярніше</span><h3>Повний звіт</h3><p class="pp">${PRICE} грн</p><ul class="incl"><li><span>Усе з безкоштовного</span></li><li><span>Топ-15 професій і картки топ-5</span></li><li><span>Здібності, характер, цінності</span></li><li><span>План на рік і поради батькам</span></li><li><span>PDF на 6 сторінок</span></li></ul></div></div>
+   <p class="small" style="text-align:center;margin-top:16px">Ціна умовна: це прототип, оплата не підключена.</p>
+  </div></section>
+  <footer class="band foot"><div class="wrap"><span class="logo">${ball0()}Компас</span><p class="small">Прототип тесту профорієнтації. Не є медичною чи психологічною діагностикою.</p></div></footer>`;
+  const go=()=>{st=blank();st.s='bi';save();draw()};
+  $('#go').onclick=go;$('#go0').onclick=has?()=>{st=saved;draw()}:go;
+  if(has)$('#cont').onclick=()=>{st=saved;draw()};
+  $('#demo').onclick=demo;
+  window.scrollTo(0,0);
+}
+const ball0=()=>`<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">${DEFS}<circle cx="20" cy="20" r="18" fill="url(#gP)"/><path d="M20 7 L25 20 L20 23 L15 20Z" fill="#fff"/><path d="M20 33 L25 20 L20 17 L15 20Z" fill="#ffd23f"/></svg>`;
+const BC=[['#ff4f9a','#ffe3ef'],['#35c3ff','#e1f5ff'],['#ffd23f','#fff6d1'],['#b18cff','#efe7ff'],['#ff8a3d','#ffe8d8']];
+
+function header(){
+  const seg=BL.map((b,k)=>{const w=k<st.b?100:k>st.b?0:(st.s==='q'?st.i/b.n*100:0);return `<span><i style="width:${w}%"></i></span>`}).join('');
+  return `<div class="top"><div class="wrap"><button class="back" id="bk" aria-label="Назад">←</button>
+  <div class="prog"><div class="lbl"><span>${st.b+1}/5 · ${BL[st.b].t}</span><span>${st.s==='q'?st.i+1:0} з ${BL[st.b].n}</span></div><div class="segs">${seg}</div></div></div></div>`;
+}
+
+function binto(){
+  const b=BL[st.b];
+  app.innerHTML=header()+`<section class="band binto"><div class="wrap"><p class="big">${st.b+1}</p><span class="chip" style="background:#fff">${b.src}</span><h2 style="margin-top:14px">${b.t}</h2><p style="font-size:19px">${b.d}</p>
+  ${st.b===0?`<div class="field"><label for="nm">Як тебе звати? Ім'я буде у звіті</label><input id="nm" autocomplete="given-name" maxlength="40" placeholder="Наприклад, Софія" value="${esc(st.name)}"></div>`:''}
+  <p class="small" style="color:var(--ink);font-weight:800">${b.n} запитань · близько ${b.m} хв</p><button class="btn" id="go">Поїхали</button></div></section>`;
+  if(st.b===0)$('#nm').oninput=e=>{st.name=e.target.value.slice(0,40);save()};
+  $('#go').onclick=()=>{st.s='q';st.i=0;save();draw()};
+  $('#bk').onclick=back;
+  window.scrollTo(0,0);
+}
+
+const LK=[['Зовсім ні',34,'#c9c2e8'],['Скоріше ні',40,'#b18cff'],['Не знаю',46,'#ffd23f'],['Скоріше так',52,'#ff8ac0'],['Дуже!',58,'#ff4f9a']];
+const likert=(cur,labels)=>`<div class="likert">${LK.map((l,k)=>`<button class="lk${cur===k?' on':''}" data-k="${k}" style="--c:${l[2]}"><span class="d" style="width:${l[1]}px;height:${l[1]}px"></span>${labels[k]}</button>`).join('')}</div>`;
+
+function question(){
+  const b=BL[st.b].id,i=st.i,cur=st.ans[b][i];
+  const L='АБВГ';
+  let h='';
+  if(b==='sc'){const q=SCEN[i];h=`<span class="kick">Ситуація ${i+1}</span><h2>${q[0]}</h2><div class="opts">${q[1].map((o,k)=>`<button class="opt${cur===k?' on':''}" data-k="${k}"><span class="k k${k}">${L[k]}</span><span>${o[0]}</span></button>`).join('')}</div>`}
+  if(b==='ac'){h=`<span class="kick">Заняття ${i+1} з ${ACT.length}</span><h2>Наскільки тобі подобається…</h2><div class="show" style="font-size:24px">${ACT[i][0]}</div>${likert(cur,LK.map(l=>l[0]))}`}
+  if(b==='ab'){const q=TASKS[i];h=`<span class="kick">Задача ${i+1} · ${AB[q.a]}</span><h2>${q.q}</h2>${q.show?`<div class="show">${q.show}</div>`:''}${q.fig?`<div class="show" style="display:flex;gap:16px;align-items:center">${q.fig}<span style="font-size:16px">Початкова фігура</span></div>`:''}<div class="opts${q.grid?' g4':''}">${q.o.map((o,k)=>`<button class="opt${cur===k?' on':''}" data-k="${k}"${q.grid?` aria-label="Варіант ${L[k]}"`:''}><span class="k k${k}">${L[k]}</span><span>${o}</span></button>`).join('')}</div>`}
+  if(b==='st'){h=`<span class="kick">Твердження ${i+1} з ${STY.length}</span><h2>Наскільки це про тебе?</h2><div class="show" style="font-size:24px">«${STY[i][0]}»</div>${likert(cur,['Зовсім ні','Скоріше ні','Наполовину','Скоріше так','Точно я'])}`}
+  if(b==='va'){const q=VQ[i];h=`<span class="kick">Вибір ${i+1} з ${VQ.length}</span><h2>Що для тебе важливіше?</h2><div class="opts pair">${q.map((o,k)=>`<button class="opt${cur===k?' on':''}" data-k="${k}"><span>${o[1]}</span><span class="tag">${VL[o[0]]}</span></button>`).join('')}</div>`}
+  app.innerHTML=header()+`<section class="band qband"><div class="q">${h}</div></section>`;
+  app.querySelectorAll('[data-k]').forEach(el=>el.onclick=()=>pick(+el.dataset.k,el));
+  $('#bk').onclick=back;
+  window.scrollTo(0,0);
+}
+
+let lock=false;
+function pick(k,el){
+  if(lock)return;lock=true;
+  st.ans[BL[st.b].id][st.i]=k;save();
+  app.querySelectorAll('[data-k]').forEach(o=>o.classList.remove('on'));el.classList.add('on');
+  setTimeout(()=>{lock=false;next()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:240);
+}
+function next(){
+  if(st.i<BL[st.b].n-1)st.i++;
+  else if(st.b<BL.length-1){st.b++;st.i=0;st.s='bi'}
+  else st.s='res';
+  save();draw();
+}
+function back(){
+  if(st.s==='bi'){if(st.b===0)st.s='intro';else{st.b--;st.i=BL[st.b].n-1;st.s='q'}}
+  else if(st.s==='q'){if(st.i>0)st.i--;else st.s='bi'}
+  save();draw();
+}
+
+/* ---------- підрахунок ---------- */
+function score(){
+  const cnt={},got={},act={},actn={};CODES.forEach(k=>{cnt[k]=0;got[k]=0;act[k]=0;actn[k]=0});
+  SCEN.forEach((q,i)=>{q[1].forEach(o=>cnt[o[1]]++);const a=st.ans.sc[i];if(a!=null)got[q[1][a][1]]++});
+  ACT.forEach((q,i)=>{actn[q[1]]++;const a=st.ans.ac[i];act[q[1]]+=(a==null?2:a)/4});
+  const ints={};CODES.forEach(k=>ints[k]=.4*Math.min(1,got[k]/cnt[k]/.6)+.6*act[k]/actn[k]);
+  const mx=Math.max(...Object.values(ints),.01),rel={};CODES.forEach(k=>rel[k]=ints[k]/mx);
+  const ab={},abn={};Object.keys(AB).forEach(k=>{ab[k]=0;abn[k]=0});
+  TASKS.forEach((q,i)=>{abn[q.a]++;if(st.ans.ab[i]===q.c)ab[q.a]++});
+  const abs={};Object.keys(AB).forEach(k=>abs[k]=ab[k]/abn[k]);
+  const sty={},styn={};Object.keys(ST).forEach(k=>{sty[k]=0;styn[k]=0});
+  STY.forEach((q,i)=>{const a=st.ans.st[i];const v=(a==null?2:a)/4;sty[q[1]]+=q[2]>0?v:1-v;styn[q[1]]++});
+  Object.keys(ST).forEach(k=>sty[k]/=styn[k]);
+  const vw={};Object.keys(VL).forEach(k=>vw[k]=0);
+  VQ.forEach((q,i)=>{const a=st.ans.va[i];if(a!=null)vw[q[a][0]]++});
+  const vs={};Object.keys(VL).forEach(k=>vs[k]=vw[k]/4);
+  const W=[1,.6,.35];
+  const list=PR.map(p=>{
+    const iS=p.r.reduce((s,c,j)=>s+W[j]*rel[c],0)/W.slice(0,p.r.length).reduce((a,b)=>a+b,0);
+    const aS=p.a.reduce((s,c)=>s+abs[c],0)/p.a.length;
+    const sS=p.s.reduce((s,[d,dir])=>s+(dir>0?sty[d]:1-sty[d]),0)/p.s.length;
+    const vS=p.v.reduce((s,c)=>s+vs[c],0)/p.v.length;
+    const t=.5*iS+.2*aS+.15*sS+.15*vS;
+    const topC=[...p.r].sort((x,y)=>rel[y]-rel[x])[0];
+    const topA=[...p.a].sort((x,y)=>abs[y]-abs[x])[0];
+    const topV=[...p.v].sort((x,y)=>vs[y]-vs[x])[0];
+    const why=[`тобі подобається ${RD[topC].w}`];
+    if(abs[topA]>=.6)why.push(`сильна сторона: ${AB[topA].toLowerCase()}`);
+    if(vs[topV]>=.5)why.push(`збігається цінність «${VL[topV].toLowerCase()}»`);
+    if(sS>=.62)why.push('підходить твій стиль роботи');
+    return{...p,t,why};
+  }).sort((a,b)=>b.t-a.t);
+  const hi=list[0].t,lo=list[list.length-1].t;
+  list.forEach(p=>p.pct=Math.round(48+48*((p.t-lo)/((hi-lo)||1))**1.15));
+  const ord=[...CODES].sort((a,b)=>ints[b]-ints[a]);
+  return{ints,abs,sty,vs,list,ord};
+}
+
+function radarSVG(ints,opt={}){
+  const W=500,H=380,cx=W/2,cy=H/2,r=Math.min(W/2-118,H/2-40);
+  const fg=opt.fg||'#fff',fill=opt.fill||'#ffd23f',sk=opt.stroke||'#fff';
+  const pt=(i,v)=>{const a=(i*60-90)*Math.PI/180;return[cx+r*v*Math.cos(a),cy+r*v*Math.sin(a)]};
+  const P=(i,v)=>pt(i,v).map(n=>n.toFixed(1)).join(',');
+  let s='';
+  [.25,.5,.75,1].forEach(l=>{s+=`<polygon points="${CODES.map((_,i)=>P(i,l)).join(' ')}" fill="none" stroke="${fg}" stroke-opacity="${l===1?.55:.22}" stroke-width="1.5"/>`});
+  s+=`<polygon points="${CODES.map((k,i)=>P(i,Math.max(.08,ints[k]))).join(' ')}" fill="${fill}" fill-opacity=".9" stroke="${sk}" stroke-width="3" stroke-linejoin="round"/>`;
+  CODES.forEach((k,i)=>{const[x,y]=pt(i,Math.max(.08,ints[k]));s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${RC[k]}" stroke="${sk}" stroke-width="2.5"/>`});
+  CODES.forEach((k,i)=>{const[x,y]=pt(i,1.17);const an=Math.abs(x-cx)<4?'middle':x>cx?'start':'end';s+=`<text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="${an}" fill="${fg}" font-size="15" font-weight="800" font-family="Nunito,sans-serif">${RA[k]} ${Math.round(ints[k]*100)}</text>`});
+  return `<svg class="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="Радар інтересів за шістьма напрямами">${s}</svg>`;
+}
+const bars=(o,lab,fmt)=>Object.keys(o).sort((a,b)=>o[b]-o[a]).map((k,j)=>`<div class="br${j===0?' hi':''}"><span>${lab[k]}</span><span class="t"><i style="width:${Math.max(3,Math.round(o[k]*100))}%"></i></span><span class="v">${fmt?fmt(o[k]):Math.round(o[k]*100)}</span></div>`).join('');
+const codeChips=ord=>`<div class="code">${ord.slice(0,3).map(k=>`<b style="background:${RC[k]}">${k}</b>`).join('')}</div>`;
+const typeName=ord=>`${R[ord[0]]}-${R[ord[1]].toLowerCase()}`;
+const nm=()=>esc(st.name.trim());
+
+/* ---------- безкоштовний результат ---------- */
+function results(){
+  const sc=score(),o=sc.ord,top=sc.list;
+  app.innerHTML=`<section class="band rhero"><div class="blob b1"></div><div class="wrap">
+   <div><span class="chip">Безкоштовний результат</span><h1 style="margin-top:14px">${typeName(o)}</h1>${codeChips(o)}
+   <p>${nm()?nm()+', тобі':'Тобі'} найбільше подобається ${RD[o[0]].s}. На другому місці: ${RD[o[1]].s}. Третій напрям: ${RA[o[2]].toLowerCase()}.</p>
+   <div class="row"><button class="btn y" id="toOffer">Що в повному звіті</button><button class="btn w sm" id="again">Пройти знову</button></div></div>
+   ${radarSVG(sc.ints)}</div></section>
+  <section class="band"><div class="wrap"><h2>Твій топ-3 професій</h2><p class="small">Відсоток показує, наскільки професія збігається з твоїми інтересами, здібностями, характером і цінностями.</p>
+   <div class="tops">${top.slice(0,3).map(p=>`<div class="pc"><div class="h"><span class="nm">${esc(p.n)}</span><span class="pct">${p.pct}%</span></div><div class="mbar"><i style="width:${p.pct}%"></i></div><div>${esc(p.day)}</div><div class="meta">${p.why.join(' · ')}</div>${p.f?'<div><span class="chip" style="background:#cdeeff">професія майбутнього</span></div>':''}</div>`).join('')}</div>
+   <h3 style="margin-top:28px">Місця 4–15 у повному звіті</h3>
+   <div class="locked">${top.slice(3,8).map((p,j)=>`<div class="lrow"><span class="n">${j+4}</span><span class="${j>0?'blur':''}">${j>0?'Професія прихована':esc(p.n)}</span><span class="${j>0?'blur':''}" style="font-family:Unbounded,sans-serif;color:var(--pink)">${p.pct}%</span></div>`).join('')}
+   <div class="lrow"><span class="lock">${LOCK}</span><span>Ще 7 професій і докладні картки для топ-5</span><span></span></div></div>
+  </div></section>
+  ${offer(sc)}
+  <section class="band foot"><div class="wrap"><p class="small">Це прототип. Оплата не підключена, ціна умовна. Зарплати у звіті орієнтовні й наведені для прикладу. Тест не є медичною чи психологічною діагностикою.</p></div></section>`;
+  $('#toOffer').onclick=()=>$('#offer').scrollIntoView({behavior:'smooth'});
+  $('#again').onclick=()=>{st=blank();save();draw()};
+  $('#buy').onclick=buy;
+  window.scrollTo(0,0);
+}
+
+function offer(sc){
+  const pages=reportPages(sc);
+  const names=['Обкладинка і твій тип','Інтереси докладно','Здібності й характер','Цінності й топ-15','Топ-5 професій докладно','План на рік і поради батькам'];
+  return `<section class="band offer" id="offer"><div class="wrap">
+   <div><h2>Повний звіт «Компас»</h2><p style="font-size:18px">6 сторінок про тебе: чому тобі підходять саме ці професії, що з цим робити далі і з чого почати вже цього місяця.</p>
+   <div class="thumbs" tabindex="0" aria-label="Сторінки звіту, прокручуються вбік">${pages.map((h,j)=>`<div class="th${j>0?' lk2':''}"><div class="sc">${h}</div><em>${j+1}. ${names[j]}</em></div>`).join('')}</div>
+   <ul class="incl">
+    <li><span><b>Тип за Голландом докладно:</b> сильні сторони, яке середовище тобі підходить і на що звернути увагу</span></li>
+    <li><span><b>Здібності й характер:</b> 5 здібностей і 4 шкали робочого стилю з поясненнями</span></li>
+    <li><span><b>Топ-15 професій</b> з відсотком збігу і причиною, чому вони тобі підходять</span></li>
+    <li><span><b>Картки топ-5:</b> звичайний робочий день, зарплата в гривнях, перспективи, предмети НМТ</span></li>
+    <li><span><b>План на рік:</b> гуртки, олімпіади, курси і перший крок уже цього місяця</span></li>
+    <li><span><b>Поради батькам:</b> як підтримати дитину без тиску</span></li>
+    <li><span><b>PDF</b>, який можна зберегти, роздрукувати чи надіслати батькам</span></li>
+   </ul></div>
+   <div class="price"><span class="chip" style="background:#ffd0e5">Приклад ціни</span>
+    <p class="p" style="margin-top:12px">${PRICE} грн<s>${OLD} грн</s></p><p class="small">Одноразово. Звіт залишається з тобою.</p>
+    <table class="cmp"><tr><td></td><td>Безкоштовно</td><td>Звіт</td></tr>
+    ${[['Тип і радар інтересів',1],['Топ-3 професії',1],['Топ-15 і картки професій',0],['Здібності й характер',0],['План розвитку на рік',0],['Поради батькам',0],['PDF для збереження',0]].map(r=>`<tr><td>${r[0]}</td><td class="${r[1]?'yes':'no'}">${r[1]?'✓':'—'}</td><td class="yes">✓</td></tr>`).join('')}</table>
+    <button class="btn" id="buy" style="width:100%">Отримати повний звіт</button>
+    <p class="small" style="margin-top:12px">У прототипі оплата не підключена: звіт відкриється безкоштовно.</p></div>
+  </div></section>`;
+}
+
+function buy(){
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Тут буде оплата</h3><p>У справжньому продукті тут відкриється оплата карткою, Apple Pay або Google Pay на ${PRICE} грн. У прототипі звіт відкривається одразу.</p><div class="row"><button class="btn" id="ok">Відкрити звіт</button><button class="btn w sm" id="no">Скасувати</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector('#ok').onclick=()=>{m.remove();st.paid=true;st.s='rep';save();draw()};
+  m.querySelector('#no').onclick=()=>m.remove();
+  m.onclick=e=>{if(e.target===m)m.remove()};
+  m.querySelector('#ok').focus();
+}
+
+/* ---------- повний звіт ---------- */
+function reportPages(sc){
+  const o=sc.ord,L=sc.list,d=new Date();
+  const date=d.toLocaleDateString('uk-UA',{day:'numeric',month:'long',year:'numeric'});
+  const ph=(n,t)=>`<div class="ph"><b>Компас · ${t}</b><span>Сторінка ${n} з 6</span></div>`;
+  const aOrd=Object.keys(sc.abs).sort((a,b)=>sc.abs[b]-sc.abs[a]);
+  const weakA=aOrd[aOrd.length-1];
+  const vOrd=Object.keys(sc.vs).sort((a,b)=>sc.vs[b]-sc.vs[a]);
+  const spec=k=>{const v=sc.sty[k];return `<div class="spec"><div class="ends"><span>${ST[k][0]}</span><span>${ST[k][1]}</span></div><div class="tr"><i style="left:${Math.round(8+84*v)}%"></i></div><div style="font-size:14px">${STD[k][v>=.5?1:0]}</div></div>`};
+  const p1=`<div class="pg"><div class="cover">
+    <div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;opacity:.85"><span>Звіт «Компас»</span><span>${date}</span></div>
+    <p class="who" style="margin-top:26px">${nm()||'Твій профіль'}</p><h1>${typeName(o)}</h1>${codeChips(o)}
+    <p style="font-size:16px;max-width:36em;margin:0">${RD[o[0]].d}</p></div>
+    <div class="pb"><div class="two"><div>${radarSVG(sc.ints,{fg:'#1e1240',fill:'#ffd23f',stroke:'#5a2be0'})}</div>
+    <div><h3 style="margin-top:0">Твої топ-3 професії</h3><div class="pl">${L.slice(0,3).map((p,j)=>`<div class="pli"><span class="n">${j+1}</span><span><b>${esc(p.n)}</b><small>${p.why[0]}</small></span><span class="pp">${p.pct}%</span></div>`).join('')}</div>
+    <div class="box2 y"><b>Код Голланда ${o.slice(0,3).join('')}.</b> Ці три літери описують твої головні інтереси. За таким кодом зручно шукати професії в базах на кшталт O*NET.</div></div></div></div></div>`;
+  const p2=`<div class="pg">${ph(2,'Інтереси')}<div class="pb"><h2>Що тебе захоплює</h2><p class="lead">Інтереси найкраще підказують, у якій роботі тобі буде цікаво. Ось як розподілилися твої відповіді.</p>
+    <div class="bars">${bars(Object.fromEntries(CODES.map(k=>[k,sc.ints[k]])),Object.fromEntries(CODES.map(k=>[k,RA[k]+' · '+k])))}</div>
+    ${o.slice(0,2).map((k,j)=>`<div class="box2 ${j?'p':''}" style="margin-top:16px"><h3 style="margin-top:0">${j+1}. ${R[k]} (${k})</h3><p>${RD[k].d}</p><div class="two"><div><b>Сильні сторони</b><ul>${RD[k].str.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><b>Де тобі буде добре</b><p style="margin-top:6px">${RD[k].env}</p></div></div><p style="margin:8px 0 0"><b>На що звернути увагу.</b> ${RD[k].watch}</p></div>`).join('')}
+  </div></div>`;
+  const p3=`<div class="pg">${ph(3,'Здібності й характер')}<div class="pb"><div class="two"><div><h2>Здібності</h2><p>Скільки міні-задач у кожній групі розв'язано правильно.</p><div class="bars">${bars(sc.abs,AB,v=>Math.round(v*3)+'/3')}</div>
+    <div class="box2" style="margin-top:14px"><b>Твоя сильна сторона: ${AB[aOrd[0]].toLowerCase()}.</b> Тобі легше ${ABD[aOrd[0]]}. Шукай професії, де це головне.</div>
+    <div class="box2 y"><b>Варто потренувати: ${AB[weakA].toLowerCase()}.</b> Це не вирок: здібності розвиваються, особливо у 12–18 років.</div></div>
+    <div><h2>Характер</h2><p>Як тобі комфортно працювати.</p>${Object.keys(ST).map(spec).join('')}</div></div></div></div>`;
+  const p4=`<div class="pg">${ph(4,'Цінності й професії')}<div class="pb"><div class="two"><div><h2>Цінності</h2><p>Що для тебе найважливіше в майбутній роботі.</p><div class="bars">${bars(sc.vs,VL)}</div>
+    <div class="box2 p" style="margin-top:14px"><b>Найважливіше для тебе: ${VL[vOrd[0]].toLowerCase()}</b>, тобто ${VLD[vOrd[0]]}. На другому місці: ${VL[vOrd[1]].toLowerCase()}.</div></div>
+    <div><h2>Топ-15 професій</h2><div class="pl">${L.slice(0,15).map((p,j)=>`<div class="pli"><span class="n">${j+1}</span><span><b>${esc(p.n)}</b>${p.f?' <span class="chip" style="font-size:11px;padding:1px 7px;background:#cdeeff">майбутнє</span>':''}<small>${p.why.slice(0,2).join(' · ')}</small></span><span class="pp">${p.pct}%</span></div>`).join('')}</div></div></div></div></div>`;
+  const p5=`<div class="pg">${ph(5,'Топ-5 докладно')}<div class="pb"><h2>П'ять професій, з яких варто почати</h2>
+    ${L.slice(0,5).map((p,j)=>`<div class="card5"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><h3 style="margin:0">${j+1}. ${esc(p.n)}</h3><span style="font-family:Unbounded,sans-serif;color:#ff4f9a;font-size:20px">${p.pct}%</span></div>
+    <dl><dt>Робочий день</dt><dd>${esc(p.day)}</dd><dt>Чому тобі</dt><dd>${p.why.map(w=>w[0].toUpperCase()+w.slice(1)).join('. ')}.</dd><dt>Зарплата</dt><dd>орієнтовно ${esc(p.sal)} тис. грн на місяць</dd><dt>Перспективи</dt><dd>${p.f?'Попит зростатиме: напрям пов\'язаний з новими технологіями або відбудовою України':'Стабільний попит, професія змінюється разом з технологіями'}</dd><dt>НМТ</dt><dd>українська мова, математика, історія України + ${esc(p.nmt)}</dd><dt>Почни зараз</dt><dd>${esc(p.start)}</dd></dl></div>`).join('')}
+    <p class="small" style="color:#6b6290">Зарплати орієнтовні й наведені для прикладу. Предмети НМТ і вагові коефіцієнти щороку уточнюй на сайті УЦОЯО та в правилах прийому обраного закладу.</p></div></div>`;
+  const plan=[...RD[o[0]].grow.slice(0,2),RD[o[1]].grow[0]];
+  const p6=`<div class="pg">${ph(6,'План дій')}<div class="pb"><h2>Твій план на рік</h2>
+    <div class="steps3"><div><b>Цей місяць</b><p style="margin-top:6px">Спробуй одне: ${esc(L[0].start.split(',')[0].toLowerCase())}. І поговори з кимось, хто працює у сфері «${esc(L[0].n)}».</p></div>
+    <div><b>Пів року</b><ul>${plan.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div><b>Рік</b><p style="margin-top:6px">Пройди «Компас» знову і порівняй профіль. Обери четвертий предмет НМТ під свій топ-5 і почни готуватися. Потренуй здібність «${AB[weakA].toLowerCase()}».</p></div></div>
+    <h3>Поради батькам</h3><div class="box2 p"><ul style="margin:0">
+     <li>Говоріть про професії через інтереси, а не через «престижно» чи «вигідно». Тип «${typeName(o)}» найкраще розкривається там, де можна ${RD[o[0]].w}.</li>
+     <li>Дайте спробувати: гурток, табір, день на роботі у знайомих. Короткий досвід дає більше, ніж довгі розмови.</li>
+     <li>Результат не вирок. Інтереси змінюються, тому варто повторити тест через пів року.</li></ul></div>
+    <p class="small" style="margin-top:18px;color:#6b6290">Звіт побудовано на моделі інтересів Голланда (RIASEC), коротких задачах на мислення, шкалах робочого стилю і виборі цінностей. Це прототип: тест не є медичною чи психологічною діагностикою.</p></div></div>`;
+  return[p1,p2,p3,p4,p5,p6];
+}
+
+function report(){
+  const sc=score();
+  app.innerHTML=`<div class="rtool"><div class="wrap"><button class="btn w sm" id="bk2">← До результату</button><button class="btn y sm" id="pdf">Зберегти PDF</button></div></div>
+  <section class="band"><div class="pages">${reportPages(sc).join('')}</div>
+  <div class="row" style="justify-content:center;margin-top:28px"><button class="btn" id="pdf2">Зберегти PDF</button><button class="btn w sm" id="again">Пройти тест знову</button></div></section>`;
+  $('#bk2').onclick=()=>{st.s='res';save();draw()};
+  $('#pdf').onclick=$('#pdf2').onclick=makePdf;
+  $('#again').onclick=()=>{st=blank();save();draw()};
+  window.scrollTo(0,0);
+}
+
+/* ---------- PDF ---------- */
+const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+function toast(t,ms=3500){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms)}
+let busy=false;
+async function makePdf(){
+  if(busy)return;busy=true;
+  const btns=[$('#pdf'),$('#pdf2')];btns.forEach(b=>b&&(b.textContent='Готуємо PDF…'));
+  const dlP=window.claude?.use?Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),8000))]).catch(()=>null):Promise.resolve(null);
+  try{
+    await loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    try{await document.fonts.ready}catch(e){}
+    const stage=$('#stage');stage.innerHTML=reportPages(score()).join('');
+    const pgs=[...stage.querySelectorAll('.pg')];pgs.forEach(p=>p.classList.add('fix'));
+    const{jsPDF}=window.jspdf;let doc=null;const imgs=[];
+    for(const p of pgs){
+      const c=await html2canvas(p,{scale:2,backgroundColor:'#ffffff',logging:false});
+      const w=c.width*.375,h=c.height*.375,u=c.toDataURL('image/jpeg',.9);imgs.push(u);
+      if(!doc)doc=new jsPDF({unit:'pt',format:[w,h],orientation:w>h?'l':'p'});else doc.addPage([w,h],w>h?'l':'p');
+      doc.addImage(u,'JPEG',0,0,w,h);
+    }
+    stage.innerHTML='';
+    const blob=doc.output('blob');
+    const fname=`Kompas-zvit${st.name.trim()?'-'+st.name.trim().replace(/[^\p{L}\p{N}]+/gu,'-'):''}.pdf`;
+    const dl=await dlP;
+    if(dl){
+      try{const r=await dl.save({filename:fname,data:blob});if(r.status==='saved')toast('PDF збережено')}
+      catch(e){if(e&&e.code==='declined')toast('Збереження скасовано');else if(e&&e.code==='rate_limited')toast('Зачекайте хвилинку і спробуйте ще раз');else showImgs(imgs)}
+    }else showImgs(imgs);
+  }catch(e){toast('Не вдалося створити PDF. Спробуйте ще раз.');console.error(e)}
+  finally{busy=false;btns.forEach(b=>b&&(b.textContent='Зберегти PDF'))}
+}
+function showImgs(imgs){
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="mt2"><h3 id="mt2">Збережіть сторінки звіту</h3><p class="small">Тут файл не завантажується. Натисніть і утримуйте сторінку, щоб зберегти її як зображення.</p>${imgs.map((u,j)=>`<img src="${u}" alt="Сторінка звіту ${j+1}">`).join('')}<button class="btn" id="cl">Закрити</button></div>`;
+  document.body.appendChild(m);m.querySelector('#cl').onclick=()=>m.remove();
+}
+
+/* ---------- приклад ---------- */
+function demo(){
+  st=blank();st.name='Софія';
+  const mix=['I','A','I','A','S','I','S','I','A','I','S','C'];
+  st.ans.sc=SCEN.map((q,i)=>{for(const c of[mix[i],'I','A','S']){const k=q[1].findIndex(o=>o[1]===c);if(k>=0)return k}return 0});
+  const lv={I:4,A:4,S:3,R:2,C:1,E:1};
+  st.ans.ac=ACT.map((a,i)=>Math.max(0,Math.min(4,lv[a[1]]-(i%3===0?1:0))));
+  st.ans.ab=TASKS.map((q,i)=>i%5===4||i===13?(q.c+1)%4:q.c);
+  st.ans.st=STY.map(q=>{const want={T:.7,N:.75,L:.4,D:.65}[q[1]];return Math.round((q[2]>0?want:1-want)*4)});
+  const pref=['help','create','free','stable','money'];
+  st.ans.va=VQ.map(q=>pref.indexOf(q[0][0])<pref.indexOf(q[1][0])?0:1);
+  st.s='res';st.b=4;draw();
+}
+
+function draw(){const c=BC[st.b]||BC[0];if(st.s==='bi'||st.s==='q'){app.style.setProperty('--bc',c[0]);app.style.setProperty('--bp',c[1])}else{app.style.removeProperty('--bc');app.style.removeProperty('--bp')}({intro,bi:binto,q:question,res:results,rep:report})[st.s]()}
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.s&&d.ans&&d.ans.ac)st=d;draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
