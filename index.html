@@ -807,7 +807,8 @@ async function makePdf(){
     if(dl){
       try{const r=await dl.save({filename:fname,data:blob});if(r.status==='saved')toast('PDF збережено')}
       catch(e){if(e&&e.code==='declined')toast('Збереження скасовано');else if(e&&e.code==='rate_limited')toast('Зачекайте хвилинку і спробуйте ще раз');else showImgs(imgs)}
-    }else showImgs(imgs);
+    }else if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast('PDF збережено')}
+    else showImgs(imgs);
   }catch(e){toast('Не вдалося створити PDF. Спробуйте ще раз.');console.error(e)}
   finally{busy=false;btns.forEach(b=>b&&(b.textContent='Зберегти PDF'))}
 }
