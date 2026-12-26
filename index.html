@@ -430,6 +430,31 @@ HR-фахівець|SEC|verbal attention|T+ L+|help stable|20–60|0|англі�
 Менеджер з продажу|ESC|verbal numeric|T+ L+|money free|20–80|0|англійська мова|Знаходить клієнтів, розповідає про продукт, домовляється про угоди.|Шкільні ярмарки, курс переговорів
 Дизайнер інтер'єру|AER|spatial attention|N+ T+|create money|20–70|0|англійська мова, творчий конкурс|Планує простір, добирає меблі, кольори й світло під замовника.|SketchUp, художня студія`.split('\n').map(l=>{const[n,r,a,s,v,sal,f,nmt,day,start]=l.split('|');return{n,r:[...r],a:a.split(' '),s:s.split(' ').map(x=>[x[0],x[1]==='+'?1:-1]),v:v.split(' '),sal,f:f==='1',nmt,day,start}});
 
+PR.push({n:'Розробник безпілотних систем',r:['R','I','C'],a:['spatial','logic'],s:[['D',1],['N',1]],v:['help','money'],sal:'40–120',f:true,nmt:'фізика',day:'Проєктує, збирає й програмує дрони та наземних роботів, тестує їх у полі.',start:'Гурток дронів, Arduino, змагання з робототехніки'});
+/* Перспектива професії: up зростає, st стабільна, ch змінюється через ШІ, rk під тиском ШІ.
+   Оцінка Компаса на основі WEF Future of Jobs 2025 і дослідження Microsoft 2025 про застосовність ШІ. */
+const OUT={up:['Зростає','#cdeeff'],st:['Стабільна','#e6defc'],ch:['Змінюється через ШІ','#fff0b3'],rk:['Під тиском ШІ','#ffd0e5']};
+const OUTN={
+'Перекладач':['rk','ШІ вже добре перекладає тексти. Попит залишається на усний переклад, локалізацію ігор і застосунків, юридичний переклад і редагування машинного перекладу.'],
+'Бухгалтер':['rk','Рутинний облік автоматизують. Цінність переходить до фінансового аналізу й консультацій, тож варто дивитися в бік фінансового аналітика.'],
+'Журналіст':['ch','Прості новини пише ШІ, тому цінуються розслідування, репортажі з місця подій і перевірка фактів.'],
+'Автор контенту / блогер':['ch','Контенту стає дуже багато, тож виграють ті, хто має власний голос і вміє працювати з ШІ-інструментами.'],
+'Графічний дизайнер':['ch','Прості макети вже робить ШІ, тому важливі ідея, бренд-стратегія і вміння керувати генеративними інструментами.'],
+'Фотограф':['ch','Стокові фото замінюють згенеровані, але живі зйомки людей і подій залишаються за фотографами.'],
+'Маркетолог':['ch','Тексти й звіти частково бере ШІ, тому цінуються стратегія, креатив і робота з даними.'],
+'Менеджер з продажу':['ch','Прості продажі йдуть онлайн, а складні угоди й переговори залишаються за людьми.'],
+'Тестувальник ПЗ (QA)':['ch','Ручне тестування автоматизують, тому одразу вчися писати автотести.'],
+'Державний службовець':['ch','Документообіг стає цифровим, тож потрібні люди, які аналізують і ухвалюють рішення.'],
+'Програміст':['up','Попит зростає, але просту частину коду пише ШІ, тому цінуються ті, хто проєктує системи й розуміє задачі бізнесу.'],
+'Психолог':['up','Після війни потреба в психологічній підтримці в Україні дуже велика і зростатиме.'],
+'Фізичний терапевт':['up','Реабілітація зараз одна з найпотрібніших професій в Україні.'],
+'Лікар':['st','ШІ допомагає з діагностикою, але рішення й відповідальність залишаються за лікарем.'],
+'Вчитель':['st','ШІ змінює уроки, але живий наставник потрібен завжди. Профільна реформа старшої школи підвищує попит.'],
+'Інженер-будівельник':['up','Відбудова України робить професію дуже потрібною на роки вперед.'],
+'Інженер-енергетик':['up','Відновлення енергосистеми після атак робить фахівців дуже потрібними.']};
+PR.forEach(p=>{const o=OUTN[p.n];p.o=o?o[0]:(p.f?'up':'st');p.on=o?o[1]:(p.f?'Напрям пов\'язаний з новими технологіями або відбудовою України, попит зростатиме.':'Стабільний попит, професія поступово змінюється разом з технологіями.')});
+const OV={up:1,st:0,ch:-.4,rk:-1};
+const outChip=(p,sm)=>`<span class="chip" style="background:${OUT[p.o][1]}${sm?';font-size:11px;padding:1px 7px':''}">${OUT[p.o][0]}</span>`;
 const BL=[
 {id:'sc',t:'Ситуації',d:'12 життєвих ситуацій. Обирай те, що ближче саме тобі, а не те, що «правильно». Тут немає неправильних відповідей.',n:SCEN.length,m:3,src:'Модель інтересів Голланда (RIASEC)'},
 {id:'ac',t:'Заняття',d:'30 коротких занять. Оціни кожне: наскільки тобі це подобається або сподобалося б? Не думай довго, перша реакція найточніша.',n:ACT.length,m:5,src:'Як в O*NET Interest Profiler'},
@@ -520,7 +545,7 @@ function intro(){
   <section class="band pricing" id="price"><div class="wrap">
    <h2 class="xl2">Безкоштовно чи повний звіт</h2>
    <div class="plans"><div class="plan"><h3>Безкоштовно</h3><p class="pp">0 грн</p><ul class="incl"><li><span>Тип і радар інтересів</span></li><li><span>Топ-3 професії</span></li><li><span>Повторне проходження</span></li></ul></div>
-   <div class="plan hot"><span class="chip">Найпопулярніше</span><h3>Повний звіт</h3><p class="pp">${PRICE} грн</p><ul class="incl"><li><span>Усе з безкоштовного</span></li><li><span>Топ-15 професій і картки топ-5</span></li><li><span>Здібності, характер, цінності</span></li><li><span>План на рік і поради батькам</span></li><li><span>PDF на 6 сторінок</span></li></ul></div></div>
+   <div class="plan hot"><span class="chip">Найпопулярніше</span><h3>Повний звіт</h3><p class="pp">${PRICE} грн</p><ul class="incl"><li><span>Усе з безкоштовного</span></li><li><span>Топ-15 професій і картки топ-5</span></li><li><span>Прогноз: які професії зростають, а які під тиском ШІ</span></li><li><span>Здібності, характер, цінності</span></li><li><span>План на рік і поради батькам</span></li><li><span>PDF на 6 сторінок</span></li></ul></div></div>
    <p class="small" style="text-align:center;margin-top:16px">Ціна умовна: це прототип, оплата не підключена.</p>
   </div></section>
   <footer class="band foot"><div class="wrap"><span class="logo">${ball0()}Компас</span><p class="small">Прототип тесту профорієнтації. Не є медичною чи психологічною діагностикою.</p></div></footer>`;
@@ -609,7 +634,7 @@ function score(){
     const aS=p.a.reduce((s,c)=>s+abs[c],0)/p.a.length;
     const sS=p.s.reduce((s,[d,dir])=>s+(dir>0?sty[d]:1-sty[d]),0)/p.s.length;
     const vS=p.v.reduce((s,c)=>s+vs[c],0)/p.v.length;
-    const t=.5*iS+.2*aS+.15*sS+.15*vS;
+    const t=.5*iS+.2*aS+.15*sS+.15*vS+.05*OV[p.o];
     const topC=[...p.r].sort((x,y)=>rel[y]-rel[x])[0];
     const topA=[...p.a].sort((x,y)=>abs[y]-abs[x])[0];
     const topV=[...p.v].sort((x,y)=>vs[y]-vs[x])[0];
@@ -651,7 +676,7 @@ function results(){
    <div class="row"><button class="btn y" id="toOffer">Що в повному звіті</button><button class="btn w sm" id="again">Пройти знову</button></div></div>
    ${radarSVG(sc.ints)}</div></section>
   <section class="band"><div class="wrap"><h2>Твій топ-3 професій</h2><p class="small">Відсоток показує, наскільки професія збігається з твоїми інтересами, здібностями, характером і цінностями.</p>
-   <div class="tops">${top.slice(0,3).map(p=>`<div class="pc"><div class="h"><span class="nm">${esc(p.n)}</span><span class="pct">${p.pct}%</span></div><div class="mbar"><i style="width:${p.pct}%"></i></div><div>${esc(p.day)}</div><div class="meta">${p.why.join(' · ')}</div>${p.f?'<div><span class="chip" style="background:#cdeeff">професія майбутнього</span></div>':''}</div>`).join('')}</div>
+   <div class="tops">${top.slice(0,3).map(p=>`<div class="pc"><div class="h"><span class="nm">${esc(p.n)}</span><span class="pct">${p.pct}%</span></div><div class="mbar"><i style="width:${p.pct}%"></i></div><div>${esc(p.day)}</div><div class="meta">${p.why.join(' · ')}</div><div>${outChip(p)}</div></div>`).join('')}</div>
    <h3 style="margin-top:28px">Місця 4–15 у повному звіті</h3>
    <div class="locked">${top.slice(3,8).map((p,j)=>`<div class="lrow"><span class="n">${j+4}</span><span class="${j>0?'blur':''}">${j>0?'Професія прихована':esc(p.n)}</span><span class="${j>0?'blur':''}" style="font-family:Unbounded,sans-serif;color:var(--pink)">${p.pct}%</span></div>`).join('')}
    <div class="lrow"><span class="lock">${LOCK}</span><span>Ще 7 професій і докладні картки для топ-5</span><span></span></div></div>
@@ -674,7 +699,8 @@ function offer(sc){
     <li><span><b>Тип за Голландом докладно:</b> сильні сторони, яке середовище тобі підходить і на що звернути увагу</span></li>
     <li><span><b>Здібності й характер:</b> 5 здібностей і 4 шкали робочого стилю з поясненнями</span></li>
     <li><span><b>Топ-15 професій</b> з відсотком збігу і причиною, чому вони тобі підходять</span></li>
-    <li><span><b>Картки топ-5:</b> звичайний робочий день, зарплата в гривнях, перспективи, предмети НМТ</span></li>
+    <li><span><b>Картки топ-5:</b> звичайний робочий день, зарплата в гривнях, предмети НМТ</span></li>
+    <li><span><b>Прогноз професії:</b> зростає, стабільна чи під тиском ШІ, і як вона змінюється</span></li>
     <li><span><b>План на рік:</b> гуртки, олімпіади, курси і перший крок уже цього місяця</span></li>
     <li><span><b>Поради батькам:</b> як підтримати дитину без тиску</span></li>
     <li><span><b>PDF</b>, який можна зберегти, роздрукувати чи надіслати батькам</span></li>
@@ -724,11 +750,11 @@ function reportPages(sc){
     <div><h2>Характер</h2><p>Як тобі комфортно працювати.</p>${Object.keys(ST).map(spec).join('')}</div></div></div></div>`;
   const p4=`<div class="pg">${ph(4,'Цінності й професії')}<div class="pb"><div class="two"><div><h2>Цінності</h2><p>Що для тебе найважливіше в майбутній роботі.</p><div class="bars">${bars(sc.vs,VL)}</div>
     <div class="box2 p" style="margin-top:14px"><b>Найважливіше для тебе: ${VL[vOrd[0]].toLowerCase()}</b>, тобто ${VLD[vOrd[0]]}. На другому місці: ${VL[vOrd[1]].toLowerCase()}.</div></div>
-    <div><h2>Топ-15 професій</h2><div class="pl">${L.slice(0,15).map((p,j)=>`<div class="pli"><span class="n">${j+1}</span><span><b>${esc(p.n)}</b>${p.f?' <span class="chip" style="font-size:11px;padding:1px 7px;background:#cdeeff">майбутнє</span>':''}<small>${p.why.slice(0,2).join(' · ')}</small></span><span class="pp">${p.pct}%</span></div>`).join('')}</div></div></div></div></div>`;
+    <div><h2>Топ-15 професій</h2><div class="pl">${L.slice(0,15).map((p,j)=>`<div class="pli"><span class="n">${j+1}</span><span><b>${esc(p.n)}</b> ${outChip(p,1)}<small>${p.why.slice(0,2).join(' · ')}</small></span><span class="pp">${p.pct}%</span></div>`).join('')}</div></div></div></div></div>`;
   const p5=`<div class="pg">${ph(5,'Топ-5 докладно')}<div class="pb"><h2>П'ять професій, з яких варто почати</h2>
     ${L.slice(0,5).map((p,j)=>`<div class="card5"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><h3 style="margin:0">${j+1}. ${esc(p.n)}</h3><span style="font-family:Unbounded,sans-serif;color:#ff4f9a;font-size:20px">${p.pct}%</span></div>
-    <dl><dt>Робочий день</dt><dd>${esc(p.day)}</dd><dt>Чому тобі</dt><dd>${p.why.map(w=>w[0].toUpperCase()+w.slice(1)).join('. ')}.</dd><dt>Зарплата</dt><dd>орієнтовно ${esc(p.sal)} тис. грн на місяць</dd><dt>Перспективи</dt><dd>${p.f?'Попит зростатиме: напрям пов\'язаний з новими технологіями або відбудовою України':'Стабільний попит, професія змінюється разом з технологіями'}</dd><dt>НМТ</dt><dd>українська мова, математика, історія України + ${esc(p.nmt)}</dd><dt>Почни зараз</dt><dd>${esc(p.start)}</dd></dl></div>`).join('')}
-    <p class="small" style="color:#6b6290">Зарплати орієнтовні й наведені для прикладу. Предмети НМТ і вагові коефіцієнти щороку уточнюй на сайті УЦОЯО та в правилах прийому обраного закладу.</p></div></div>`;
+    <dl><dt>Робочий день</dt><dd>${esc(p.day)}</dd><dt>Чому тобі</dt><dd>${p.why.map(w=>w[0].toUpperCase()+w.slice(1)).join('. ')}.</dd><dt>Зарплата</dt><dd>орієнтовно ${esc(p.sal)} тис. грн на місяць</dd><dt>Майбутнє</dt><dd>${outChip(p,1)} ${esc(p.on)}</dd><dt>НМТ</dt><dd>українська мова, математика, історія України + ${esc(p.nmt)}</dd><dt>Почни зараз</dt><dd>${esc(p.start)}</dd></dl></div>`).join('')}
+    <p class="small" style="color:#6b6290">Зарплати орієнтовні й наведені для прикладу. Оцінка майбутнього професії враховує звіт WEF Future of Jobs 2025 і дослідження Microsoft 2025 про вплив ШІ на професії. Предмети НМТ і вагові коефіцієнти щороку уточнюй на сайті УЦОЯО та в правилах прийому обраного закладу.</p></div></div>`;
   const plan=[...RD[o[0]].grow.slice(0,2),RD[o[1]].grow[0]];
   const p6=`<div class="pg">${ph(6,'План дій')}<div class="pb"><h2>Твій план на рік</h2>
     <div class="steps3"><div><b>Цей місяць</b><p style="margin-top:6px">Спробуй одне: ${esc(L[0].start.split(',')[0].toLowerCase())}. І поговори з кимось, хто працює у сфері «${esc(L[0].n)}».</p></div>
